@@ -104,6 +104,13 @@
   .session p { font-size: 0.95rem; margin: 0; }
   .session .where { display: block; font-size: 0.9rem; font-weight: 400; color: var(--green); margin-bottom: 0.2rem; }
   .session .label + .where { margin-top: -0.2rem; }
+
+  /* Plattegrond */
+  .plattegrond { padding: 1.35rem 0 1.75rem 11.5rem; border-bottom: 1px solid var(--line); }
+  .plattegrond h3 { font-family: var(--serif); font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 700; line-height: 1.2; color: var(--green); margin: 0 0 0.9rem; }
+  .plattegrond a { display: inline-block; }
+  .plattegrond img { display: block; width: 100%; max-width: 40rem; height: auto; border: 1px solid var(--line); }
+  
   /* Locatie */
   .location { background: var(--mist); }
   .location .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
@@ -124,6 +131,7 @@
     .location .wrap { grid-template-columns: 1fr; }
     .hero .wrap { flex-direction: column; align-items: flex-start; }
     .slot.pause { margin-inline: -0.75rem; padding-inline: 0.75rem; }
+    .plattegrond { padding-left: 0; }
   }
 </style>
 </head>
@@ -211,8 +219,16 @@
           <h3>Lunch en netwerken</h3>
         </div>
 
+        <div class="plattegrond">
+          <h3>Plattegrond</h3>
+          <a href="images/kdo-plattegrond.jpg" target="_blank" rel="noopener">
+            <img src="images/kdo-plattegrond.jpg" alt="Plattegrond met de route naar de zalen voor de keuzesessies">
+          </a>
+        </div>
+
         <div class="slot">
           <p class="time">12.45 – 13.30</p>
+        
           <div>
             <h3>Keuzesessies ronde 1</h3>
           </div>
