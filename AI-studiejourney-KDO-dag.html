@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="MSRAI_Label_dbd012e0-e600-4c3e-83b7-7d3141c15efc_AI_Disclosure" content="Made with AI">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>De AI-studiejourney · Van idee naar werkend prototype · KDO-dag 9 december 2026</title>
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0A0F24; --bg2:#111A3A; --surface:rgba(255,255,255,.055); --surface2:rgba(255,255,255,.09);
+  --border:rgba(255,255,255,.13); --text:#EEF2FF; --muted:#A9B4D6; --dim:#7884AA;
+  --violet:#8B6CFF; --cyan:#22D3EE; --pink:#F472B6; --gold:#FBBF24; --green:#34D399;
+  --copilot:linear-gradient(135deg,#8B6CFF 0%,#22D3EE 100%);
+  --d365:#3B82F6; --pp:#D946EF; --radius:18px;
+  --font:"Segoe UI Variable","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit}
+.wrap{max-width:1440px;margin-inline:auto;padding-inline:clamp(16px,3vw,48px)}
+.grad{background:linear-gradient(90deg,#B9A6FF,#22D3EE 45%,#F472B6);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;inset-block-start:0;inset-inline:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(10,15,36,.62);border-block-end:1px solid var(--border)}
+.topbar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.brand .logo{display:grid;grid-template-columns:repeat(2,9px);gap:2px}
+.brand .logo i{width:9px;height:9px;display:block}
+.brand .logo i:nth-child(1){background:#F25022}.brand .logo i:nth-child(2){background:#7FBA00}.brand .logo i:nth-child(3){background:#00A4EF}.brand .logo i:nth-child(4){background:#FFB900}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.nav{display:flex;gap:4px;margin-inline-start:auto}
+.nav a{text-decoration:none;font-size:14px;color:var(--muted);padding:8px 10px;border-radius:999px;transition:.2s}
+.nav a:hover,.nav a.active{color:var(--text);background:var(--surface2)}
+.lens{display:flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:4px;gap:2px}
+.lens button{border:0;background:transparent;color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:600;transition:.25s}
+.lens button.on{background:var(--copilot);color:#fff;box-shadow:0 4px 18px rgba(139,108,255,.45)}
+.iconbtn{border:1px solid var(--border);background:var(--surface);color:var(--text);width:38px;height:38px;border-radius:12px;cursor:pointer;font-size:16px}
+.iconbtn:hover{background:var(--surface2)}
+@media (max-width:1320px){.nav{display:none}.lens{margin-inline-start:auto}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding-block:110px 60px}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#5B3FD6;inset-block-start:-120px;inset-inline-start:-80px}
+.b2{width:460px;height:460px;background:#0E7490;inset-block-end:-140px;inset-inline-end:-60px;animation-delay:-6s}
+.b3{width:340px;height:340px;background:#9D174D;inset-block-start:30%;inset-inline-start:55%;opacity:.35;animation-delay:-11s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(60px,40px) scale(1.12)}100%{transform:translate(-40px,70px) scale(.95)}}
+.floaters span{position:absolute;font-size:clamp(28px,3vw,46px);opacity:.85;animation:float 7s ease-in-out infinite;filter:drop-shadow(0 8px 24px rgba(0,0,0,.4))}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(5deg)}}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+@media (max-width:1000px){.hero-grid{grid-template-columns:1fr}}
+.kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:14px;color:var(--muted)}
+.kicker b{color:var(--text)}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.7)}70%{box-shadow:0 0 0 12px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+h1{font-size:clamp(40px,5.6vw,84px);line-height:1.02;margin:22px 0 18px;letter-spacing:-1.5px;font-weight:800}
+.lead{font-size:clamp(17px,1.45vw,22px);color:var(--muted);max-width:760px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;cursor:pointer;text-decoration:none;font-weight:700;font-size:16px;padding:14px 22px;border-radius:14px;transition:transform .2s, box-shadow .2s}
+.btn.primary{background:var(--copilot);color:#fff;box-shadow:0 10px 30px rgba(139,108,255,.4)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(34,211,238,.45)}
+.btn.ghost{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+.btn.ghost:hover{background:var(--surface2)}
+.stats{display:flex;gap:28px;margin-top:38px;flex-wrap:wrap}
+.stat b{display:block;font-size:clamp(30px,3vw,44px);font-weight:800;line-height:1}
+.stat span{color:var(--muted);font-size:14px}
+.session{position:relative;background:linear-gradient(160deg,rgba(139,108,255,.18),rgba(34,211,238,.08));border:1px solid var(--border);border-radius:24px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.session:before{content:"";position:absolute;inset:-1px;border-radius:24px;padding:1px;background:var(--copilot);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.6;pointer-events:none}
+.session h3{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:1.6px;color:var(--cyan)}
+.session blockquote{margin:0 0 22px;font-size:clamp(17px,1.35vw,21px);line-height:1.45}
+.speaker{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid var(--border)}
+.avatar{width:54px;height:54px;border-radius:50%;background:var(--copilot);display:grid;place-items:center;font-weight:800;font-size:20px;color:#fff}
+img.avatar{display:block;flex:none;padding:2px;object-fit:cover}
+.speaker b{display:block}.speaker span{color:var(--muted);font-size:14px}
+.archchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.archchips span{font-size:12px;padding:6px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--border);color:var(--muted)}
+.scrollhint{position:absolute;inset-block-end:22px;inset-inline-start:50%;transform:translateX(-50%);color:var(--dim);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mouse{width:22px;height:34px;border:2px solid var(--dim);border-radius:12px;position:relative}
+.mouse:after{content:"";position:absolute;inset-inline-start:50%;inset-block-start:6px;width:4px;height:7px;margin-inline-start:-2px;border-radius:2px;background:var(--dim);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(10px)}}
+
+/* ---------- sections ---------- */
+section{position:relative;padding-block:96px;scroll-margin-top:64px}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);font-weight:700}
+h2{font-size:clamp(30px,3.4vw,52px);margin:8px 0 8px;letter-spacing:-.8px;line-height:1.08}
+.sec-head p{color:var(--muted);max-width:720px;margin:0;font-size:17px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- journey ---------- */
+#journey{background:radial-gradient(1200px 500px at 50% 0%,rgba(139,108,255,.14),transparent 70%)}
+.mapcard{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:28px;padding:10px 10px 4px;overflow:hidden}
+.mapcard .campus{position:absolute;inset-block-end:0;inset-inline:0;height:90px;opacity:.16;pointer-events:none}
+#map{width:100%;height:auto;display:block}
+#map .road-base{fill:none;stroke:rgba(255,255,255,.09);stroke-width:30;stroke-linecap:round}
+#map .road-dash{fill:none;stroke:rgba(255,255,255,.22);stroke-width:2;stroke-dasharray:8 14;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+#map .road-done{fill:none;stroke:url(#roadGrad);stroke-width:8;stroke-linecap:round;filter:url(#glow)}
+#map .node{cursor:pointer;outline:none}
+#map .node .ring{fill:#151E44;stroke:rgba(255,255,255,.25);stroke-width:2;transition:all .35s}
+#map .node .halo{fill:none;stroke:var(--cyan);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center}
+#map .node.done .ring{stroke:#8B6CFF;fill:#22195A}
+#map .node.active .ring{stroke:#22D3EE;stroke-width:3;fill:#0F2C4A}
+#map .node.active .halo{opacity:1;animation:halo 1.8s ease-out infinite}
+@keyframes halo{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+#map .node:hover .ring,#map .node:focus .ring{stroke:#F472B6}
+#map .node .emoji{font-size:24px;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#map .node .lbl{font-size:15px;font-weight:600;fill:#C9D2EE;text-anchor:middle;pointer-events:none}
+#map .node .num{font-size:11px;font-weight:700;fill:#7884AA;text-anchor:middle;pointer-events:none;letter-spacing:1px}
+#map .node.active .lbl{fill:#fff}
+#map .node.active .num{fill:#22D3EE}
+#map .zone{font-size:12px;letter-spacing:3px;font-weight:700;fill:rgba(255,255,255,.28);text-transform:uppercase}
+#walker .bob{animation:bob 1.1s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.controls{display:flex;align-items:center;gap:14px;justify-content:space-between;margin:18px 4px 26px;flex-wrap:wrap}
+.progress{flex:1;min-width:200px;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden}
+.progress i{display:block;height:100%;width:0;background:var(--copilot);border-radius:99px;transition:width .9s cubic-bezier(.65,0,.35,1)}
+.navbtns{display:flex;gap:10px;align-items:center}
+.navbtns .btn{padding:11px 16px;font-size:15px}
+.keyhint{color:var(--dim);font-size:13px}
+kbd{font-family:inherit;font-size:12px;padding:2px 7px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--muted)}
+
+.detail{display:grid;grid-template-columns:1.05fr 1fr 1.2fr;gap:20px;align-items:start}
+@media (max-width:1200px){.detail{grid-template-columns:1fr 1fr}.detail .col-agents{grid-column:1 / -1}}
+@media (max-width:760px){.detail{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:22px}
+.fade{animation:fadeup .6s ease both}
+.fade.d1{animation-delay:.08s}.fade.d2{animation-delay:.16s}.fade.d3{animation-delay:.24s}.fade.d4{animation-delay:.32s}
+@keyframes fadeup{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.st-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.st-icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(135deg,rgba(139,108,255,.35),rgba(34,211,238,.25));border:1px solid var(--border);flex:none}
+.st-step{font-size:12px;font-weight:700;color:var(--cyan);letter-spacing:1.5px;text-transform:uppercase}
+.st-title{font-size:clamp(24px,2vw,32px);font-weight:800;margin:2px 0 0;line-height:1.1}
+.proc{display:inline-flex;gap:8px;align-items:center;margin:6px 0 4px;padding:7px 12px;border-radius:10px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35);font-size:14px;font-weight:600}
+.proc em{font-style:normal;color:var(--cyan);font-weight:800;letter-spacing:.5px}
+.alt{font-size:13px;color:var(--dim);margin-bottom:14px}
+.voice{position:relative;margin:14px 0;padding:16px 18px 16px 18px;border-radius:14px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);font-size:16.5px}
+.voice b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--gold);margin-bottom:4px}
+.staff{font-size:15px;color:var(--muted);margin:0 0 14px}
+.kansen{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.kansen li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.kansen li:before{content:"✦";color:var(--pink);flex:none;margin-top:1px}
+.risk{margin-top:16px;padding:12px 14px;border-radius:12px;background:rgba(244,114,182,.1);border:1px solid rgba(244,114,182,.4);font-size:13.5px;color:#FBCFE8}
+.coltitle{font-size:12px;text-transform:uppercase;letter-spacing:1.6px;color:var(--muted);font-weight:700;margin:0 0 12px;display:flex;align-items:center;gap:8px}
+.prod{display:flex;gap:12px;padding:14px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid var(--border);margin-bottom:10px;transition:transform .25s, border-color .25s}
+.prod:hover{transform:translateX(4px);border-color:rgba(255,255,255,.3)}
+.prod .bar{width:5px;border-radius:5px;flex:none}
+.prod b{display:block;font-size:15.5px}
+.prod p{margin:3px 0 0;font-size:14px;color:var(--muted)}
+.fam{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:2px}
+.f-copilot{background:var(--copilot);color:#fff}
+.f-d365{background:var(--d365);color:#fff}
+.f-pp{background:var(--pp);color:#fff}
+.bar.f-copilot{background:var(--copilot)}
+.agent{position:relative;padding:18px;border-radius:16px;background:linear-gradient(150deg,rgba(139,108,255,.16),rgba(34,211,238,.06));border:1px solid rgba(139,108,255,.35);margin-bottom:12px;cursor:pointer;transition:transform .25s, box-shadow .25s;overflow:hidden}
+.agent:hover,.agent:focus{transform:translateY(-3px);box-shadow:0 14px 34px rgba(139,108,255,.28);outline:none}
+.agent:after{content:"";position:absolute;inset-block-start:0;inset-inline-start:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),transparent);transform:skewX(-20deg);transition:inset-inline-start .7s}
+.agent:hover:after{inset-inline-start:130%}
+.agent .type{display:inline-flex;gap:6px;align-items:center;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.1)}
+.agent .type.auto{background:rgba(251,191,36,.18);color:var(--gold)}
+.agent .type.conv{background:rgba(34,211,238,.15);color:var(--cyan)}
+.agent h4{margin:10px 0 4px;font-size:19px}
+.agent .for{font-size:13px;color:var(--dim);margin-bottom:6px}
+.agent p{margin:0 0 10px;font-size:14.5px;color:#D5DCF3}
+.agent .more{font-size:13.5px;font-weight:700;color:var(--cyan)}
+.underhood{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:16px 18px;border-radius:16px;border:1px dashed var(--border);color:var(--muted);font-size:14px}
+.underhood b{color:var(--text);margin-inline-end:6px}
+.underhood span{padding:6px 12px;border-radius:99px;background:var(--surface);border:1px solid var(--border)}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.modal .back{position:absolute;inset:0;background:rgba(5,8,20,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadein .3s}
+@keyframes fadein{from{opacity:0}}
+.modal .box{position:relative;width:min(1180px,100%);max-height:92vh;overflow:auto;background:#0F1736;border:1px solid var(--border);border-radius:24px;padding:28px;box-shadow:0 40px 120px rgba(0,0,0,.6);animation:pop .4s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(20px)}}
+.modal .close{position:absolute;inset-block-start:16px;inset-inline-end:16px}
+.bp{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px}
+@media (max-width:900px){.bp{grid-template-columns:1fr}}
+.bp dl{margin:0;display:grid;gap:12px}
+.bp dt{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--cyan);font-weight:800}
+.bp dd{margin:2px 0 0;font-size:15px;color:#D5DCF3}
+.bp dd ul{margin:4px 0 0;padding-inline-start:18px}
+.code{position:relative;background:#070B1C;border:1px solid var(--border);border-radius:16px;padding:18px 18px 18px;font-family:"Cascadia Code",Consolas,"SFMono-Regular",Menlo,monospace;font-size:13.5px;line-height:1.55;white-space:pre-wrap;color:#D6DEFF;min-height:320px;max-height:62vh;overflow:auto}
+.code .h{color:#22D3EE;font-weight:700}
+.caret{display:inline-block;width:8px;height:16px;background:var(--cyan);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.codebar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.codebar .t{font-size:13px;color:var(--muted)}
+.small-btn{border:1px solid var(--border);background:var(--surface2);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer;font-weight:700;font-size:13px}
+.small-btn:hover{background:rgba(255,255,255,.16)}
+.toast{position:fixed;inset-block-end:26px;inset-inline-start:50%;transform:translateX(-50%) translateY(30px);background:var(--copilot);color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;opacity:0;transition:.35s;z-index:200;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ---------- method ---------- */
+#method{background:radial-gradient(900px 500px at 10% 30%,rgba(34,211,238,.10),transparent 70%)}
+.steps{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:22px}
+@media (max-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}}
+.steps .line{position:absolute;inset-block-start:34px;inset-inline:8%;height:4px;background:var(--surface2);border-radius:4px;z-index:0}
+.steps .line i{display:block;height:100%;width:0;background:var(--copilot);border-radius:4px;transition:width .8s ease}
+@media (max-width:1000px){.steps .line{display:none}}
+.step{position:relative;z-index:1;text-align:center;cursor:pointer;background:none;border:0;color:var(--text);padding:0}
+.step .dot{width:70px;height:70px;margin:0 auto 12px;border-radius:22px;display:grid;place-items:center;font-size:30px;background:#151E44;border:2px solid var(--border);transition:all .4s}
+.step.on .dot{background:var(--copilot);border-color:transparent;transform:translateY(-6px) rotate(-4deg);box-shadow:0 14px 34px rgba(139,108,255,.45)}
+.step.past .dot{border-color:#8B6CFF}
+.step b{display:block;font-size:15.5px}
+.step small{color:var(--dim);font-size:12px;font-weight:700;letter-spacing:1px}
+.stepcard{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px}
+@media (max-width:1000px){.stepcard{grid-template-columns:1fr}}
+.stepcard h3{margin:0 0 8px;font-size:26px}
+.stepcard p{margin:0;color:#D5DCF3;font-size:16px}
+.tip{border-radius:16px;padding:18px;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3)}
+.tip b,.out b{display:block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:6px}
+.tip b{color:var(--gold)}
+.out{border-radius:16px;padding:18px;background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.3)}
+.out b{color:var(--green)}
+.methodbar{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}
+
+/* ---------- studio ---------- */
+.studio{display:grid;grid-template-columns:380px 1fr;gap:22px}
+@media (max-width:1000px){.studio{grid-template-columns:1fr}}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--muted);font-weight:700;margin-bottom:6px}
+.field select,.field input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:#0C1430;color:var(--text);font-size:15px;font-family:inherit}
+.field select:focus,.field input:focus{outline:2px solid var(--violet);outline-offset:1px}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;padding:10px;border-radius:10px;border:1px solid var(--border);background:#0C1430;color:var(--muted);cursor:pointer;font-weight:700}
+.seg button.on{background:var(--copilot);color:#fff;border-color:transparent}
+.starters{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.starters span{font-size:13.5px;padding:9px 12px;border-radius:12px;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.25)}
+
+/* ---------- landscape ---------- */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;font-size:14px;transition:.2s}
+.filters button.on{color:#fff;border-color:transparent;background:var(--copilot)}
+.domains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.domain.wide{grid-column:1 / -1}
+.chipwrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px}
+@media (max-width:1250px){.domains{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.domains{grid-template-columns:1fr}}
+.domain{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.domain h3{margin:0;font-size:18px;display:flex;gap:10px;align-items:center}
+.domain h3 span{font-size:24px}
+.domain .sub{font-size:12.5px;color:var(--dim);margin-top:-6px}
+.chip{border:1px solid var(--border);background:rgba(255,255,255,.04);border-radius:14px;padding:12px;transition:opacity .35s, transform .35s, border-color .25s;cursor:default}
+.chip.link{cursor:pointer}
+.chip:hover{border-color:rgba(255,255,255,.35)}
+.chip b{display:block;font-size:14.5px}
+.chip p{margin:4px 0 8px;font-size:13px;color:var(--muted)}
+.chip .tags{display:flex;gap:4px;flex-wrap:wrap}
+.chip .tags .fam{margin:0}
+.chip.dim{opacity:.18;transform:scale(.97)}
+
+/* ---------- close ---------- */
+#close{text-align:center;padding-block:110px 80px;background:radial-gradient(800px 420px at 50% 20%,rgba(139,108,255,.22),transparent 70%)}
+.lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:36px 0 40px;text-align:start}
+@media (max-width:900px){.lessons{grid-template-columns:1fr}}
+.lesson{padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--border);position:relative;overflow:hidden}
+.lesson .n{position:absolute;inset-inline-end:14px;inset-block-start:-10px;font-size:110px;font-weight:900;opacity:.07;line-height:1}
+.lesson h3{margin:6px 0 8px;font-size:21px}
+.lesson p{margin:0;color:var(--muted)}
+.lesson .ic{font-size:30px}
+.thanks{font-size:clamp(40px,5vw,72px);font-weight:900;margin:10px 0}
+.contact{display:flex;flex-direction:column;align-items:center;gap:4px;margin:0 0 30px}
+.contact .avatar{width:104px;height:104px;padding:3px;margin-bottom:10px;box-shadow:0 14px 36px rgba(139,108,255,.35)}
+.contact > b{font-size:20px}
+.contact > span{color:var(--muted);font-size:16px}
+.contact a{margin-top:8px;font-size:17px;font-weight:700;text-decoration:none;border-bottom:2px solid rgba(139,108,255,.6);padding-bottom:2px}
+.contact a::before{content:"✉️";margin-inline-end:8px}
+.contact a:hover,.contact a:focus-visible{border-bottom-color:#22D3EE}
+footer{border-top:1px solid var(--border);padding:26px 0 40px;color:var(--dim);font-size:13px}
+footer p{margin:4px 0}
+
+/* side dots */
+.dots{position:fixed;inset-inline-end:18px;inset-block-start:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:12px}
+.dots a{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.22);display:block;transition:.3s;position:relative}
+.dots a.on{background:var(--cyan);transform:scale(1.35);box-shadow:0 0 12px var(--cyan)}
+.dots a span{position:absolute;inset-inline-end:20px;inset-block-start:50%;transform:translateY(-50%);white-space:nowrap;font-size:12px;background:#0F1736;border:1px solid var(--border);padding:4px 8px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s}
+.dots a:hover span{opacity:1}
+@media (max-width:900px){.dots{display:none}}
+
+
+/* ---------- bouwplatforms ---------- */
+.fade.d5{animation-delay:.4s}
+.build{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:4px 10px;border-radius:99px;border:1px solid;white-space:nowrap;line-height:1.3}
+.build.b-chat{background:rgba(20,184,166,.16);border-color:rgba(20,184,166,.6);color:#5EEAD4}
+.build.b-cowork{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.6);color:#FCD34D}
+.build.b-studio{background:rgba(139,108,255,.22);border-color:rgba(139,108,255,.65);color:#C4B5FD}
+.f-m365{background:#475569;color:#fff}
+.agent .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.agent .why{font-size:13px;color:var(--muted);margin:-2px 0 10px;padding-inline-start:10px;border-inline-start:2px solid rgba(255,255,255,.2)}
+.chip .top{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;justify-content:space-between;margin-bottom:6px}
+.chip .why{font-size:12.5px;color:var(--dim);margin:0 0 8px;font-style:italic}
+.filterrow{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+@media (max-width:900px){.filterrow{align-items:flex-start}}
+.filters .lbl{font-size:12px;text-transform:uppercase;letter-spacing:1.4px;color:var(--dim);font-weight:700;align-self:center;margin-inline-end:4px}
+.filters button[data-b="chat"].on{background:#0F766E}
+.filters button[data-b="cowork"].on{background:#B45309}
+.filters button[data-b="studio"].on{background:#6D28D9}
+.mixbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--surface2);margin:0 0 10px}
+.mixbar i{display:block;height:100%;width:0;transition:width 1.3s cubic-bezier(.65,0,.35,1)}
+.mixlegend{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-bottom:24px}
+.mixlegend b{color:var(--text)}
+.mixlegend span{display:inline-flex;align-items:center;gap:8px}
+.mixlegend span i{width:11px;height:11px;border-radius:3px;display:inline-block}
+#platform{background:radial-gradient(900px 480px at 85% 20%,rgba(20,184,166,.10),transparent 70%)}
+.spectrum{margin:0 0 24px}
+.spectrum .sbar{height:10px;border-radius:99px;background:linear-gradient(90deg,#14B8A6,#F59E0B 50%,#8B6CFF);box-shadow:0 0 24px rgba(139,108,255,.35)}
+.spectrum .ends{display:grid;grid-template-columns:repeat(3,1fr);margin-top:10px;font-size:15px;color:var(--muted);text-align:center}
+.spectrum .ends b{color:var(--text)}
+.pcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:22px}
+@media (max-width:1000px){.pcards{grid-template-columns:1fr}.spectrum .ends{font-size:13px}}
+.pcard{position:relative;border-radius:22px;padding:24px;background:var(--surface);border:1px solid var(--border);overflow:hidden;transition:transform .35s, box-shadow .35s}
+.pcard:hover{transform:translateY(-4px)}
+.pcard:before{content:"";position:absolute;inset-block-start:0;inset-inline:0;height:4px}
+.pcard.p-chat:before{background:#14B8A6}.pcard.p-cowork:before{background:#F59E0B}.pcard.p-studio:before{background:#8B6CFF}
+.pcard.hit{box-shadow:0 0 0 2px var(--cyan),0 20px 50px rgba(34,211,238,.25);transform:translateY(-6px)}
+.pcard .pic{font-size:34px}
+.pcard h3{margin:6px 0 4px;font-size:24px}
+.pcard .tag{color:var(--muted);font-size:14.5px;margin:0 0 14px}
+.pcard .tag b{color:var(--text);display:block;margin-bottom:4px}
+.pcard ul{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:7px}
+.pcard li{font-size:14.5px;display:flex;gap:8px}
+.pcard li:before{content:"✓";color:var(--green);font-weight:800;flex:none}
+.meters{display:grid;gap:8px;margin:14px 0}
+.meter{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;font-size:12.5px;color:var(--muted)}
+.meter .m{display:flex;gap:4px}
+.meter .m i{flex:1;height:8px;border-radius:4px;background:var(--surface2);transform:scaleY(.5);transition:background .5s, transform .5s}
+.pcards.in .p-chat .meter .m i.f{background:#14B8A6;transform:none}
+.pcards.in .p-cowork .meter .m i.f{background:#F59E0B;transform:none}
+.pcards.in .p-studio .meter .m i.f{background:#8B6CFF;transform:none}
+.pnote{font-size:13px;color:#FDE68A;background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.25);border-radius:10px;padding:8px 10px;margin-bottom:10px}
+.pcard .ex{font-size:13px;color:var(--dim)}
+.pcard .ex b{color:var(--muted)}
+.mcap{font-size:11.5px;color:var(--dim);text-align:end;margin-top:-4px}
+.ptip{font-size:15px;color:#D5DCF3;padding:14px 18px;border-radius:14px;background:rgba(34,211,238,.07);border:1px solid rgba(34,211,238,.3);margin-bottom:22px}
+.wizard{display:grid;grid-template-columns:1.15fr 1fr;gap:22px}
+@media (max-width:1000px){.wizard{grid-template-columns:1fr}}
+.q{margin-bottom:18px}
+.q > b{display:block;font-size:16px;margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--border);background:#0C1430;color:var(--muted);padding:9px 14px;border-radius:12px;cursor:pointer;font-weight:600;font-size:14px;transition:.2s}
+.opts button:hover{color:var(--text)}
+.opts button.on{background:var(--copilot);color:#fff;border-color:transparent}
+.advice{border-radius:20px;padding:24px;border:1px solid var(--border);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+.advice .big{font-size:28px;font-weight:800;margin:10px 0 6px}
+.advice p{color:#D5DCF3;margin:0 0 12px}
+.advice .exl{display:flex;flex-wrap:wrap;gap:8px}
+.advice .exl button{border:1px solid var(--border);background:var(--surface);color:var(--text);padding:7px 12px;border-radius:10px;cursor:pointer;font-size:13px}
+.advice .exl button:hover{background:var(--surface2)}
+.note{font-size:13px;color:var(--muted);margin-top:8px}
+.note .ok{color:var(--green);font-weight:700}
+.note .warn{color:var(--gold);font-weight:700}
+.seg button{font-size:13px}
+
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation-duration:.001s !important;animation-iteration-count:1 !important;transition-duration:.001s !important;scroll-behavior:auto !important}
+}
+@media print{
+  .topbar,.dots,.floaters,#stars,.blob,.scrollhint,.modal{display:none !important}
+  body{background:#fff;color:#111}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand"><span class="logo"><i></i><i></i><i></i><i></i></span><div>AI-studiejourney<small>KDO-dag · 9 december 2026</small></div></div>
+    <nav class="nav" aria-label="Secties">
+      <a href="#hero">Start</a><a href="#journey">Journey</a><a href="#method">Werkwijze</a><a href="#platform">Bouwplatform</a><a href="#studio">Prompt-studio</a><a href="#landscape">Landschap</a><a href="#close">Afsluiting</a>
+    </nav>
+    <div class="lens" role="group" aria-label="Referentiearchitectuur">
+      <button type="button" data-lens="hora" class="on" title="Hoger onderwijs (hbo/wo)">HORA · hbo/wo</button>
+      <button type="button" data-lens="mora" title="Middelbaar beroepsonderwijs">MORA · mbo</button>
+    </div>
+    <button type="button" class="iconbtn" id="fsBtn" title="Volledig scherm (F)" aria-label="Volledig scherm">⛶</button>
+  </div>
+</header>
+
+<nav class="dots" aria-label="Snelle navigatie">
+  <a href="#hero" data-sec="hero"><span>Start</span></a>
+  <a href="#journey" data-sec="journey"><span>Studiejourney</span></a>
+  <a href="#method" data-sec="method"><span>Van idee naar prototype</span></a>
+  <a href="#platform" data-sec="platform"><span>Copilot Chat, Cowork of Studio?</span></a>
+  <a href="#studio" data-sec="studio"><span>Prompt-studio</span></a>
+  <a href="#landscape" data-sec="landscape"><span>Agent-landschap</span></a>
+  <a href="#close" data-sec="close"><span>Afsluiting</span></a>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="floaters" aria-hidden="true">
+    <span style="inset-block-start:16%;inset-inline-start:6%;animation-delay:-1s">🎓</span>
+    <span style="inset-block-start:70%;inset-inline-start:4%;animation-delay:-3s">📚</span>
+    <span style="inset-block-start:13%;inset-inline-start:52%;animation-delay:-2s">💡</span>
+    <span style="inset-block-start:80%;inset-inline-start:46%;animation-delay:-5s">🤖</span>
+    <span style="inset-block-start:22%;inset-inline-start:92%;animation-delay:-4s">🧪</span>
+    <span style="inset-block-start:74%;inset-inline-start:90%;animation-delay:-6s">🧭</span>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="kicker"><span class="pulse"></span><b>KDO-dag</b> · woensdag 9 december 2026</span>
+      <h1>Van idee naar<br><span class="grad">werkend prototype</span></h1>
+      <p class="lead">Een interactieve studiejourney langs de processen van de <b>HORA</b>- en <b>MORA</b>-referentiearchitectuur. Bij elke stap zie je welke <b>Copilot</b>-, <b>Dynamics 365</b>- en <b>Power Platform</b>-oplossing helpt, en of je een agent bouwt met <b>Copilot Chat</b>, <b>Cowork</b> of <b>Copilot Studio</b>.</p>
+      <div class="cta">
+        <a class="btn primary" href="#journey">Start de studiejourney <span aria-hidden="true">→</span></a>
+        <a class="btn ghost" href="#method">Van idee naar prototype</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b data-count="steps">0</b><span>stappen in de journey</span></div>
+        <div class="stat"><b data-count="agents">0</b><span>agent-ideeën</span></div>
+        <div class="stat"><b data-count="products">0</b><span>producttoepassingen</span></div>
+        <div class="stat"><b>2</b><span>referentiearchitecturen</span></div>
+        <div class="stat"><b>3</b><span>bouwplatforms</span></div>
+      </div>
+    </div>
+    <aside class="session reveal">
+      <h3>Over deze sessie</h3>
+      <blockquote>“Het gaat er niet om wat een AI-tool als Copilot Studio technisch allemaal kan, maar hoe je de tool inzet aan de hand van de juiste <span class="grad">werkprocessen</span> en <span class="grad">prompts</span> om je doel te bereiken.”</blockquote>
+      <div class="speaker"><img class="avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADwAPADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD9INUsDJMpjwCAOw9KzyJYW+YAY74FdDdL+/H0H8qilgSYEMOveum5jYp2+qtHHh8Ef7opl5cidMoVP4Ckn01ogSOVNY91vtX3KcDuKtWEyysjeZ2/IVs2Ttjt+QrAtLlZ3HY+ldBZD5aJElqeRsDp0/uis+Z23jgf98itCcdKoSj5xSiDGFz7f98irdi7bxwv/fIqsRVqwHz0mUjYUsV6L/3yKp3pIJ4H/fIq+gwtUr3HNZRepUjKYMXHT/vkVciDFOg/75FRKRmrsJUIfpWrZh1Mq63An7v/AHyKoRSNvPT/AL5FaN9ICTWbARuqkCLodgM8f98iq17K20dPyFWetVL7pVrcTM4yN5o6fkKtb329vyFVlHzjirZX5apiRU8xvMXp19BWxau2R0/IVkMvzj61sWi9DWcjWIXbtnt/3yKgZ2EXb8hU94vzVXl/1VJF9Tn76Rjdp0+96CuhsHby16f98iuduxm8X/erorIYRaqWxKNe1JJBwP8AvkVsRKdo4H5Csiy64rXicba5pGiJQuOw/IVWuIyzdB0PYelWt1RSONx+h/lWaBmXdf64fQfypoHSluR++H+6P5UoGK2ESBQYyDzXP69Z5jZkrol+5WZqX3Gpx3EzjYMxXAI4IrrtMuVkUAnmudurMudycMKsabK6YB4IrR6knVT1Rl++KfHdhxtY4NMk/wBYKlaAxh61csB81Uz1q7YDmkyka27C1m30uGIq7ITisq9yZDmoiORVa4xJiq+t+K9L8K6TNqOsahb6ZYRDL3F1II0X8T/Kue8eePND+G+g3Oua/qEVjZQjA3t80r/wog7sfSvzL+OPxo8QfGjxNNe38rJp8DMtlYMStvbJ2yOAznuep+nFOpUjBakwpubPtXxZ+3P8L9IMy6dfXviKVM82FsViz/10k2j8s15jL/wUQso7sBPDkNrbknEk9y0hI+ir1+hr40i8J3OphWnnmnIOdsEYAH4cD8hV+LwibYY/sm7nOfvSSDn8BiuT6wzrWH8j9DPAH7Z3g/xmI0+2Wkdy2AbfeyOD3IDAEj6CvaLXxNp+sqvky7GdQ6B+Aw9j0NfkjLpMyyKVsmtnXBGV5H6V7d8H/jb4k8GQjT7iX+09OiXMcEhJMfTJGc5/XrW0MSm/eFLD6aH6DBCJBmrhHy18awftfa7oF44OkxXlj98faZicL7EDj6V6X4N/a/0LxFtTUdMm0bfjZcmTzrfJ9WUZX8RXT7WL6nN7GS6HuxGW/GtW06Cuf0rVoNVUPHJG6sAQyHjnp155rorZcU5CSsJdDLCq8y4iFWLk/MKgn5jFJD6nPTjN6v1rorNfkWuflGb5frXR2oxGKuQkaFnw1XBNtFVLYfOPSpm71gyiY3ny1Et3vfHsf5VER8tMgX96fof5UWETzjMw+g/lSkYolGZh/uj+VKeaRQ9R8tZupD92fpWmn3TWdqQ/dt9KcdxPYw4v9bWilisib1GGrPh/1tbtkMKK0bJRj3AaNvQip7W587hjyKualahgWUfWsYOYZeOMULUDUcc1dsOorOimEy5zzWjp3+sFRIpGg6muS8deK9L8FaPc6trNyLSwgGSRy8jdkRerMewro9c1i08PaTc6jfSCK1t0Lux/kK/OH9o74/X3j/xULCKTYFYm2tN37u1i7yP6sQDyfTFYSqezjc2hTdR2ML46fE67+MfiMX2po1ppVq5j07SlO5Ygf4mx9+Q9z0HQcdcXw/4Gjkh/tDVmtrKwizuu759oiX0BzyfYYA7ms3SWsdD0ubxRrrt9jt8Lbxsfmlc9FX3br7DNeN/El/EXxjuDcXd2E02L/UabbHbBEO2V43H3P4YrzYuVeV27I9NxjQitLvsexa98avhV4VYW0Ek/iG6B4+xqDF+Zwv5ZrCt/2n/DtxJ5S+H2toSeGYAsPqARj8K8KsPhndWQVNhJz9xuQT7Gukt/CDJED9nZz94AjnI6g1s6dKOl7mSqV5bK3yPf7LxloPiC1imhgBjkXcq28uGx/usCG9xkGtbTdG03UJEnspcuvbbtP/2LD/8AXxXgtt4Z1DQUgutO3i1lkSbyT/AwIyR6ZBr3HwhYsrSXsLsYXiDZz2I6H6VjZJ6M6lzSXvINe0iO/tsZ+zzxKWnA6Mm7AI9PU1kafdSQRiaGV/KLErEqKFZemfUA10esIL62jVIXYtHh2H8vfjHFZFpozyyeVFbIgdgu5+AB6Y5q3OyM/ZXZ7P8ABL4jXOl3EVvBMLePI2Qtkr7rgngHp6Divsnwxr0OuWEdwhGG+U+qsOqsOxr89I59F8LyBfK+1XYO1zb4Xb7HJ6fgK+kvgh8ULOeVbZ7lg1wAGiuiAWPZg3r259K2o4hfDI561DTmR9FXI+fFQzj92PpSWt0LxMEESJwwbr7f/rqS4H7sfSvTR5nU58jN8tdHbD92K59VzerXSWy/u/wqpCRdtx0NSSDFJZ81JKvFY9SuhA33aS2GZD9D/Klb7tFt/rv+An+VMRNL/rR/uj+VJn0pZv8AW/gP5Ug596gpE0f3TWfqf3DWkgwhrO1P/VmqW4nsYMJzLW9ZfcFYMB/e10Fn9wVciUPn5zWHqFrtfeo4Nbk3eqkiBwQRkUkDMSGUxOK6XScSfMMAVz9zB5T+1ZHjj4g23w78H3upXADlV2xRk/fkP3VPsT19gaJbFRVzyb9sX4y2eh6YfDdu5luEj+2XRjbiOJRlQf8AaY449MV8EeFdOufE2opvUyajqs+HbqVX7xUewG0V1/xK8TX3iiDU9VvZjLNq2oCB5W5OxPnk+gyVFXPg1FHp2ralrEqgRaRYhwc/8tZCWH5BRXhV6vNc97DUeWxzHxSsj4l8WJpNmwXR9EzbRKh+WSbAEkmPqNo9l961fDHw+CwrmHysrgGrvhvTvtE3myrl5DuJPck5P616hpWklYkHlnntjvXmutL4UfTU8JCPvSWpyEXw/tZo8mAFgcggAc+wp6/DN5JRLHb7juBJI6kV6xpuiHKBl2j3FdRa6QsSrjByealTkuptOjBrRHksfwl+0WoV4ODGowuBW3ZfD1bPTXhSEqmMMBzgccfpXqiWzSMFUgKPpT1s+wAxT9tJGf1eLR5NJ4SCIVEDmPoFU7AD71n6v4Qht7U3LQ7SByIAc/mf6V7Y2mx4J2nHcGqtxpMFwrQPF+7cdAOhrSNVyepzVMMoq6PmbUL1dGi8+ZIo4nOPNlXEf0yAcmvQfhbZ6d4imt3S6iZJR8k1q2Sp9OfQ8/4Vl/FbwfGNHvYrRN9ymWEQyBKvfA9R7e/WvJPhpr1x8O/E1retJMdEuZQtwgXf9nkzxnHI+o4I/Ku1JWPEneMrH6DeB9UvdIuRYX8pleAiMsf7vYj2Oc/jXpVxjyx9K8q8N6hb65bxajFKJvkRCR/EhyMn6Zr0mxmaWwRWOXjG0n+Venhpv4WeTiI68xnQ83g+tdNbD5K5u3X/AE010tsPlFd8jgiWrZtrVMzZU1HCnNK/yjFZdSxjn5aLcfvQfY/yprn5afa8tn2P8qYh83+s/AfypVGaWYfvfwH8qcg5qCkTKPkrM1T7hrVH3TWXqf3DTW4MwIP9bXQWf3BWBbjMtdDZj5BWkiELN0qq3erco4qqw5qQZWuIhLGfUV8dftjfEMCZNDhuAI7IeY6g/emYEjP0Ar618Ta7D4e0W7vZpBEkMbyM5/hVQSx/AV+UfxQ8WXnjXxXIvmsJdRvPMJJ5VHbPPodo6VzYifLG3c68PG7v2NLxHt+y+HrHIUR2puXHffKxfn8APzrZ0NPsHw5kVCyy6zqLMT3MaBUX+RP41wev63JrniK7+zdTtghxwOcKv/joNeoPbLdz2Gnwf8e2l2yoMH+NuT+gH5189WlofU4SF5ryOj8K6QkQVgoOBivS9HsAwQkdO4rj9Ag8pFO0EHj6V6DoGViAIOM8cVypHvORv2Wn/MoPUelasdqpDZQnHpRpqbhvzgKuc1qW8StISMfKckHpVWM5SI4NNCEDaAcdCOtSw6Rty44J54rXhRFbOQWI61NuGMAAe4NJxEpsyDp5ZTnt7daYNH2qSwIHJB9K31UEBSufemXsSrbOMHHfHargtTOpO6seBfF6H7VKYIyYpwhkhlH97GP54rwTVrKTykvLqCFFOPMSMjcc9wOhIIz+de/fGKUwrGSADCdxkHdO4rwHV1ltdTMFuQttI3mxtxtZWOdvHbrXdfQ8OcfeZ9Hfs2a9JceGxZm6842+UznrGfun8OR+FfS+k3HmQwvn/WIUYY/iHP8AjXx5+z7Eui+JZbVSUtbpPMjUjJXP3h+f8q+s9BDIiRM+7b+8yPcEV2YWXvI8vGRsi/AuL410dv0Fc9B816a6GHhRXtSPGRqWygj8KinQDOKdaydQKSdsg1j1L6FNz8tT2HzE/Q/yqtIflqzpx+Y/7p/lV9COpNKMy/gP5U9Vpr8y/gP5VIorMtD1+6ay9SHyGtLsaztS+4acdwZg2o/emuisx+7rn7QZlP1ro7QfIPpVyIQko4qqw61ckGRWRrOqQaRaPNcP5aEEKfU4zipQM+e/2yfiDD4V+HE+mBx9r1VhBszz5IIZyPqQor85dCuje6rrety7iYl8qME8KWHOPfHH4mvpj9uzxo+o+KLKyXObO1EaxspyGcZcZH1FfMFvA1voMNjE3+kXU48zAweAOvvXlYiacn9x6+Gp6L7zc8F7TcNqEwxGjNMc+w/pz+depeAdRjlElxeTLErEyuznuef5YryS6uFghttKtMFS4icjuM/N+v8AKvSfCfw8stTha48R3k6W3344IZNiBR6nvXlOPNqz6Og+TRHpdl4+8P225W1K3VRgDMq5P5V3nhbx74e1JoreHVLdpG+6u8c8183eKfFPwM0VW0+YiW8ONrW0rOwP1BwD/jWdpljZILe+0eWZ9PkbzIzIuTjuNw7j0rR0ZRV2joWIhOVotN+p94QtHFppdeN5Cj3zW1Zxqic9SVUmvKvCXi+LVPDWkKZ0lZcFmRs5x0r0S6uJLbSnkAIZgHT69q5+p0PU3o5o3YL5iJgYwTU0YjkYhWUn0Br5g8RXXis3bk3slm+/5ZC+zCk5zz/niuh8HrqN7KkFx48tBOTzHEwkbJ/LNWo3RL0Z9CojKAR0zgipblAsMnGQF6etcRpcHinQXR/tFv4gsAMv5GVmx6hT1+gNdrFeRahZrPC25JF/L2+vtSSsYzfc8E+KU8JaMFldHJjwx6MR0rwSwtxaRyQ3bttjnKR56qrNgEfQkfrXp/7Qd8fDs9/JGu9Yh5jK303ZH5H8q8q0q8XxPbTXcTlxMFKOvTBGR/n2rZyXLc4ZR9+x7J8N9O+za/o5LeWUQxMQeM//AK8V9UeHJQ1q8hHzABJPY5P+NfOfgq28jVdNllXEVyEYt6OV5/ka+g/Dbus0sLDiWMg/7wrfDz5aiZ52KjeDN3T/AJrk10AO1RWBpo/0k/WuhC5Ar6SZ84iezJ5qSXJBzUllHkGlnTANY9SijLwKdYybXP8Aun+VJN0qK2B3n6H+VaW0M+ppucyfgP5VKpqBz+8/AfyqWM8VkzVDweDWbqJ+Q1ojvWbqX3DTW4MxbP8A1p+tdJajEdc5ZD96frXSWv3Pwq5ERCQcGvO/jnZyXvwx1iOCTyboBWhkzjDg5HPbPT8a9Hk5FYPiWzttX06fTLoB4rhCHU+n/wCus7XVik7O5+UnxX1zUb3XtQfXZbyXVmm23EdzGEaMBRtK98/pivLtZ1eLw3pEt4hM86IwjLAgIepPuf8A61er/FmCC48c6pa6fNJc28F1LH5jsXAVXI4OeRxgV4P8WtQQ6IllAQ0h3M23qdxwB+leJCHtKlmfQSn7OldbnSfBeKTxPardXcpEzOJFOM4xyPpzXu/j3QbrXvBM62JuIr1oigmsztUn6HofpXiv7PkOzQIg42yGTDA9vavrvwnpsep2axyxl0wMZYgD6Y71zVpclXQ9zCUlUw65uqPkdfhlpuhaFYwJ4e+wakFLTXM6Cfz2JG1st26jbxg+te12Phjwx4Z8Nf2vpi3Gj3KzyCfQnd54pIxwh8zYFWUHngYIOD617WNAvrVyI0gng/uzw7j+YIzXK+LvD/8AosssjQwLjMkjJhAB/s/xHFd7xzqU+SSOCOVwo1vaxb9Dh/hPrCXfxHe0tGkSwnVZ445FK7WIG4be3Oa+v/EzldHtraJ9sjqFBAJ7elfJvwN8P/a/HNzdgNsUYQtwcZ619aXWmvJawEuQ+0hXPOK8yTTkexGLjC7PmDx/4b1fx54hOj2etx6ZYrG009zEyy3EwAOVUE8dMf0rxDwb8F9U8R+KYG8OeLk07XWuCII9VlciZtgPBQfKBkgkkAFWyMAZ+tvEnw3unvZVNsqpI29mj/i9weop/hz4V+G9PlR7y0vBIRmRTICrk9ckc8/0r08PiqVGLUo3PJxmCq4mcZU52sYP7MPxP8W3k+o+HvF1lNHqunTNG95vVo328HDA/MDwQwABB9c19LrcJJl1A+f5m2kda87tdKs5L6P7HbpBHEoRSiAHaO2Qa7aAC2siAoJXvXl1JqUnKKsj1Y0XGEYzd2fKn7W9zdafrks6LvtpLRd4xkZDf4V558G7Mnw7IoACB8qAcjaCcdfrXbfti6zLChaOPdHs8l2HowPFUfhRoZsPD9hCg3MUXdkdScE/zrNy91IznC02z3jRrP7Jpeks45E6KD6Y6f4V7RoknlajEDyvy4+h4rzC+thFpGiwgDzHm8849Awr0HSpy13BnklOf51tTeqZ49dJpnZWqbL1wPWughXIFYlsu6ZX7ng/Wt237V9W3dJny2xoWwCrUVyeDUkLZBqKfnNZrcroUpulPs4t244/hP8AKmzdKtaePlP+6f5VpfQzW4Mf3n4D+VSx9KjcfP8AgP5VKtZmiHA8GszVOFrUAyDWXqv3TTjuNmRY8yH610lqPk/Cua045kP1rpbf/V1UjNDnGRzXhv7TeieIb7wvPeaJq76XbQwFbpYpNryjOAo4JzzjgjrXubdK4b4n2b39lp1uuTGbgysoH3ii5Ufnz+FZyXMmjSL5ZJn5mfEzSv7HTybWeVwlsvmu5GTIV5OR2BP6V85RLBrXiyZGOUhTcgbodoGAB9MV9d/G7R49Vl8dXlrEsKQSOI0T0DEHH1xXx3qGmvY68kgk8gSPkyKDnaVrx6e8oo96btySauexfCmAJLdJGoXbKpwPU19d+ALfy7OLPcAkd6+MvgNf241zWNPjkeVoWhlDuSdwK9cn3zX2L4U1GO3t1JG0YGDXn1VaR9Pg5qVO56NLbR+QeM46V5B8VLu3tgsNxIWcgsttHyxA7kelddqXjPaBDbBnz1fHArynxkl3FqdzqltH9redFSWNzzgZ+6e3Wkjoeux3nwA0Ym9N2yYE5GAewr6Tu4IWtwsrhAOFNeCfATxFYy2sROYmWTyyj8EGvftSmieBdkHnSjojNgfiatxMpPVI53UbI+VuVhIp6YNZNroKSzMzxg+55qj4wN9od1JqFpvMDHdLCnIX3ArQ8L+Mob6FH+VwfTpWTWup0x2ujoNN0aOD5ghB/Kp9UjMFu2OhqzaakszY4ye2MVT8X3HkaVNIDyEPT1paW0MZN82p8Z/tbX32yHRdNgjMlxqupRoCD92NCN355Ar07wBoAeezRVG0MWwO3zcfoBXB/E6D7Z4r8O204V5Y7oNtYcj+Lj8q97+HGjDdHJtztjXHFYXvZEYhcq5jodTgIureNFDGOFR9BuJ/wrrdKtnN9bDHAUZP5VkvYtNqwTgxtsyfQKCT+prt9JsNsBuWGCR8tejhoOpUUUfL4qooRuali26ZvTNb0fCVzulnMpHvXRRj5BX1DVtD5xO5ctvuE02ZcAmnwjC0y5OFrMroUpulWrJsKR7H+VVJulT2pxnHZT/Kr6Ga3LDD5/wH8qcvWhx834D+VKowKyZqh685rL1UfI1a0a8Gs7VV/dtTjuDMHS+ZD9a6e3H7uua0sfvT9a6eAfu6qRmgYcVm6rZR3sKLISPLcOrDqCK1GGRVC9+57ZHNSij88PGln5Gs+JNMc4a5updme+XJHFfOnivwQYDZ6ktv5i20nlzxHpjJxX1h+0J4em0D4jXDYKwSz5R/94lh/WuKstAi1XWdR0udB5N7EGz23Nn+qj86+eleFRrsfT07TpRv2Pmf4WH/AIR/4gqGTZFeBgT2wGyB+Wa+4fh7p0PiLwcrrzcQhlk9c8r/ADxXx14j0KXwz4sgBTBhl29PU819OfBDximi6tsnfNpfIAQegfow/Hg1nW973kehgpcqdNnC/Fv4j6n8KD/ak2nNq2il1SXySFeDJwd3Ucde1a+heObTW9KtdSl0fUYre4EbJJ5HmLh13LyhPUZNbvxR0m3ubzULRoo57O5yDHIuVbI6Ee4rm/gx4vufhhq0NjNbrc+H4XBjAXEtskcRVEA/i5/iPY1UHCSSejO+cKtvaUlzJbrr6nsfw51HwtquHsbqyWQ8yfMFbj1Bwa9Og8TaRaOYRqlszDqqSB2/IZpPDq/D3xLo2grcW2kXiGWOQRyIvmAlGYo/GQeTwfSul17xb4J8GLLHatYWhUR3Cw2wUbguVwgXktx0rT2Ol7nF9cjKXLGm7/15HKa14w8Padplxe6nqUFnYRD97cXOY40Gcclhgc15tLqeg3qvrXhLVIbq2PzFoMm3lPf5sYB9xT/EXh/Xv2jtUEHiSBLHwRDLFKmnxqd1w8ZYhnbjIO7OzGBjqa7XxNoVna2Om6BYWyW1llVMcShVWNf4QB68VjU5Yx0O+nGon7+jfTe3r/kXvC13JqOjQ6gAw3KDtbgjNc/8fPHsPw++GOq6vdSFZFURQgEZ8xvlXGfQnP4V6Bp9jHaWKwxgKhIIA6cV8b/t7+Nnu7zRPCVscxQg3116bvuoPwGT+Nc1Jc0tScTU5INow/h740v/AIw+MNIvNa06O11XT4pCpjYNujChC7AdNzEED2NfavgzTha2eOjiMnPpgAf1r5D/AGKfhpdNZah4guIiqXkqQQsf+eancxH1JFfbthZmC3mdR94LCg9yck/pS5P3jsefWrt0lzbklhZ+fcqqDdLK4jX2A6mu3vIFtrVYl+6q4zSaDo8dhGrFQZSPvHsKdqp+Q19Pg6HsVd7s+TxNb2stNkUdJ5lb610iDgVzmi8yH610a9BXdLc447F235B9qjuRmn2pypptwODWPUvoZ83SprTkN9D/ACqGXtU9oMIx9j/KtOhmty0xww+g/lTlNRSH5x9B/KnpyTWTNSxF0rO1b7hrQQ4FZeryYRqcdwZj6Z/rT9a6WHhK5nSzmQn3rpYv9XVSM0SHpVS6XKketWhyKrXPAqFuUeBftNeCv+Eg8LXF5FBuubaW3lEij5lAJU59ua+brRTbeILeUxlHGIXVuqMvP8wfzr701XS49Zt7yzkUPHNbNGQfU9K+PfHmnRyeOppoQAJlSR++JANr/qK83F00nzo9fBVXb2bPEvjfokf/AAkbzRqCN27+tcN8PPEk1hqN3pl3LhDN5tu5OCpPYGvYviDpJ1HVncDcrIqDP94cn+dcJoPhG3i1+7vLqJXtrSORnDd2KnFcCXM+U9bn9naaPQdN1oeKYBBcMDcw/u3PckdDW5oXhu2vZGiu4cSDgSDgivCfBfit7LXEnlJWKU7DzwMHg19IaNeJfrbXUQDM339tY7HtUZuTvF2NKz+F1m7LvO9M7g3Kn8wa7jw18ONPs5Y5DFCzr1KxHc31LE1b0FVkhUlcDgAV11qqggKAD7VpsrnVOrUely5BAixrHGoRFHQDFYGrW6PfxucllrqJHS0gLkgED9a5lpftM5c8c1yTbe5zQ0ZPLefZLR5GOSo4FfBHjXwhqfxr+PWo2MDM6y3XlSSjpDCv3ufoP1r7i1+bbZtjoASB+FeLfCfwk3gqHUb+Rca54hupZI9/LwWwblvYsSAB2FOm7XZz4qN1G57V4G8O2HhLQbLTtPhEVpaxiKNV74HNd1YWst0IIxwEIdh6E9B9a5zT4hFJb244RIgc103htXnu5Cy5+fcRux2wK6sOk5pPqeHiW+VtHcpwQO4FZuq/cNW4JAG24IPuc1U1Y/u2r6qO5809inogyT9a6RR8tc7ogx+ddEvSiW4lsW7YYjNNufu0+3+6RTbgZFY9S+hnSirFtxGfof5VDNU9v9w/7p/lWnQzW49/vj6D+VSw1FJ9/wDAfyqaPpWbNUSA1jay3yNWwOhrE1g/KaI7iZn6Ty34100Q/d1zWjcn8a6WPiOqkSth69Kp30qxIzscKBkmri/drF1+9EA8tF3SY3HOAqj1NStyjB1jxW2kWl1NaxefdFCyg8JGAOrN/Tqa+dPFipDci4mlRpliG4qMbnJLN+Wfzr0Pxz4pW6cWgm81VPMcC/Ju/wBo9/oK84vvDkmpG5u9QuBaWMEZYPJ/Gf7o9z/KvNxEnOXLE9TDRUFzM8w1O/iuo7W/dgVYsdg6A5xz78Vk+M4V0vwBOUhKz3GZpJMYxu4AP4UkC29zcXQuWYWtspMSKMmeUnCovtyay/jz8RotK8IjRmREhSPzryXILbgvC8elcUbWbPRk9Ujyvw1Zfb/D7zDkoxII9Qea9T8B+KdR8PRxM0b3dscfd+8K8y/Z28S6f450LVbe1gljihPlZlXDEkZ3/TmvY/AVukTmyuVGY32gnv71zNOEnF7ns0WpU41InqOhfFay1cRLEJ0mQ/OoiOVI9a7vSviHbEBFSWeXp8seP1rk9M0q3s4x5UafPycDrXSwRwaTamZxHvAyS/AUepqZTsdacnobN5r89zGjynyVbhYwck//AF6sWTbYg0gy7fdUda5DTtSOt3hltx53OBMwwv4D0rqLvU7Lwvpcl3f3McSquWlmYKP/AKwFczfM9Do5VBXZmeNdfi8NeF9V1e8JCW1u0m1Rkk9FCjuSxAArz7wf5T+PNLtRLeyXiaRbRyw3MJRY1YGXeCepZj834Vys3x9+Ifj3xjfWHwx+HjatY6bKqTa1r0bW8KSFdyyFXK7V28qW6jkDmuz0TxTq4ivNb8YXFhBrMUsFu1zpZE0SZI3RnacZDhhnPQ813/V50oLm3Z85WxtPEVGqb0j1tp8me92FsJzuXG5FOPf2rQkuRYhZ0wFxyfQ+9cp4e8WWeqWwvLGUSWz8tg8o/wD9erkuuoznGMHqpqPgkcr99HZWfiWIIGlMaAjghhVhr37fEzoCY8YDdj9K5nRI7e6uI2e0VySMKBkH8a7K8A8rYMDjhV6AV9Jh5OSuzwa0VF2RDow5/GugHQVhaOu04PUGt4dBXTLc5kXLb7pplx0NPt/uVHdcLWK3L6FCZsVPbn5D9D/I1UnNWID8h+h/lWnQzW5O/wB/8B/KpIzTJOH/AAH8qchrM1RMOhrC1g/K1be75TWFrByppxE9ipoo/nXSR/6uud0ZeB9a6OMfJTkQth69K5Dxzoxvmike68m0IImjzgOR93J9BzxXYKDiqt7brOm10Dr6EVBZ5lp3hzRJSRZ20TyA83Mxwqn1A71xvj3wTaus0WnWlx4huipw0ZwkDeuOh+le1y6HZ3J/fCKNR6gVes5dC0JAou7WJj3eQZNZTpxa1NoVJR1ufDmpfBvWYVhuJdJv7qKLLfZre2cSZ/vF+g/pXxT8b/EHhD4h6P4gSx8TXmm6tpsrRQ6BBaPL9rYNtJMnfmv0v/a1/aSbwx4a1PR/A3iXwlb61bR79Rm1i84iQjIiRE5Lv056Zr86fFX7UvjjV/DlzNoPwzttCupbf/TNZj05mBCjllJUAD65rGFCKleK2LniXKLjN7+Td/uf5mD+xXNqlv4t8RaTqiTRTPBFKqTDDKBkdO3avsfSNIiNySwO7PDA4Ir4e/Y48Rah4g+MeqalqE7XNxdW/wC8kOBnDZ6V936ig04CePcFYZKjtXlY1Wrt+h9hlT5sJFev5nZwKtjYmRrgDC5yw6VyMurXGv6l5MsrSWynK24Py/7zetcj4q+IP2W0CNMoIHC56mvOtR+M8Hg3Tp7jzTLcFS5I5J/+tXBZyaij1bxpJyk7H0fr/wASNB+F/h6TUdXuo7eKJOFB+Z27Ko7k+leD+Efj98QfjL8Qbm18E+B013WbZRLH/bRMdnpkROFkaM7dzZIO5v8AgKnrXC/Di5+OPxB8SR+LfDnw/i1rzFD6Zqeu2wNrAh43wiVlQsf7+CeOK9I174I/E/VfEF54x+KXxg0H4bXN9bR2V2ml3Qjlkt05WMhGRTjJ6lq9vDYSFPWra/bf8EfIY/M6lb3cOny9Xa115N7fcc74ttr2X4967pPx9+J7abpy6XDe3MXhuV0t70jhLbaq/KVUt1Uk46812v7P994d+KH/AAn/AId8IeCr8+AJUibSRqs8qxXU6rtf96TlWJVWwCcd68GuPDfw10v4x21j4Sa++NdkunySXR1KcWlnBebgElnnOA0AGScnrjlulfQHg+y0+bWtHvPEH7QtnZXdlIrWfhbwLZb9Pt2/hhXaGEnpyOfavQxEeeKUd9On6L9TwMPPkk5Sta76rW/956P5fM9L+EPgvxbp/hGGbU9KHhm4sEOmT2krF/tTRsdt2jAnO4EBh3Kk10uqXt7pN2sUoHmBQwYE7XX1X/CvVbbWrLQdOe3lkWaUEsXbJLk8kgHp9KynksPEka+db7AXHl4Qb/pj3ryatB1HzR0Z7lCt7JcktUjJ8P8Aiiz8lftOqT2JxxLasCvuGHaut0zxhaTSpBZ3El4pARZX5LMe9czf/Bm5uZGuLCO0miY8sqnzF9iM103hL4fHw9ELi6+edRhc/wAP4V1YeNfSNreZzYiVFpyTudxpB3HPetwfdrE0cdK3O1etI8pFy2+5Ud10qS2+4ajuh8prJbldDLnqeI/J+B/lUE/Wpo/ufgf5VqZ9SzKfn/AfypUpJB+8/AfypVrI0RJnC1iaqMg1tHpXP+KtSt9C0m71G7bbb20Zkc+wprQGMtbq20yAzXc8dtEOryNgVyXiP9oPRNKZ7fTYn1OZeN68Jn614N4g17WPHeoPfahM0NoxzBYhuI07bvU1Qe2FumExkVyyr3eh1Qw7tqeq3f7RuvSQstvp1vE56Oxzj9K4bxF8avFl6Tv1Q24P8MK4/nXK3+oCxjLSZBx+FcLq/iNrqZ1iP4+lYyqPubqhHsbXiL4ma9cBlk1u7x3PmkfyrjNZ1LxUNPt9ct9Ps9W0NZxHeXGp6wtskSfxMxJLEAcnHPoDWTbXMuseITYSeHfEOsWRtzLJdaUixIuTtUefIQqDOctyRgnHFeGeL/A3wt+Eivd694ym8X+IRepdL4R0yf7RZhfMy0M838Z25BYYye1OnBzd5GNWcaatBfPb9NTt9Q+NHwe8IePdS1b4efD1/GnimdVRWhtibKAjhmjXBYknq+ATXjvxy/ao+JPjzTJNM1KK20DTr+Mp9gtYtrtFnnJPI6Y5xXpV/wDti6vNYXOn/Dr4bad4S09EMX2x4ceUMcAlVVd3TA5NfMOp+HNb1nxLFNf35ub/AFBjulkGSB1NdUeWHxow5alRfunp5Ky/zZ6r+xJAqePbyRui24wffdX1/wDEPx3BBbGBJcypxhT2r51+FWiQ/DS2xZDdO8eZJW5ZjWpNePqN7JLeXLxR4eWWYQySiKNRl3KorHAHfGOnIrwK8/b1m4Lc+2wlP6phUqjtbcq+KfFk8wee5lZLaLrtUsxycKoA5JJIAA6mptK8EfFbUfiQIfAHhHV4LhILe+trrXtOjgkRQHUzZl+WOOQs67DuJwAea679n3VPjbc6rq+l+CPBehGVkttVi1LXkVRBbSoTbSDLfNvALrwcHPAr0zU/g18b21eTxN4++PmleDLhrZrRmspduyAtvMag+UuN3Pc+9eph6EcO7za5vv8AwR83jsZLGq1JS5L9LK/zZ5xL4O/aJ+HeiaJ4G1vx/pfgjw2sUaQSyarFEkMEkpVh5iqHIRjyAeAygHHSmfhz8FPDl5do+p6t8cvEtupku7pbs2WiWOer3FyScDr/ABsT2Ga439ozw18LbDwtdtp/xR8Q/FD4hRyRAXzHz7OCIthld+QgOcg7zzgYrn7H4pvovhu006DQbfxdf6FH5jWFvaf8SDSivH2iSOLi6lOAxllO0E8A16V5SjeOnyt/wTwbRhNqavba75reXb8GbXwOvrqL4meJdL+HvgTRPiTHcOLm3TUPMTTtPAzuZUlfDID8qvL8xC8AZIr7c+DviH4l21jfy/EH+w9GCMIbHRvDtrGkCKQCztIuctn5No4GD1zXyb+zz+zxqXxm8QR/FDx1PDLoOoGS8SCxdY2uplk2BZEQBUj+VsoDk7RnAPP2mXiDKqsqoq7URTgIvYCuavKKdlqzuwlOVuZ3S6enp/wWaYml1K6V7m5/cnjZGMYHu1d3ZNpumWkPkyxsqrgFZMFD9a80utWWytAr7VQ85PeuPv8AxvP532bT1F1O3ARe3v8ASuRStueg4XPoq08c2VjM066nFDOvBV2+VxW5Y/ELRPEyNHbX9u1wv3kR9wz9a+Vl08ALdeILwTrkH7IhIjHsccmvR/D2pa6q21ta6Va6ZppICh48SMP9wH5fq35V0wrcpyzo3PoTSF+Ud62uwryvSfEFxoNvmS+hWRj8sJG9fp7V1GleOmu8me2ymMhowR9etb+1jLU5nSlE7e2PyU26+7UWlXsOoW/mQsSO6sMEfUVLdfdNC3IexlT9alT7n4H+VRT9akU/u/wP8q26GfUty/f/AAH8qROpokPz/gP5ULWRqiVeTXk/x619INMttFQgyXZ8yUekan+pr1dXVAXc7UUEknsK+W/F3iE+LvE2o6p1gLmODP8AzzU4H59fxrCtLljbudFCHPP0MUW6lRgY/rWZeR/Zy7E4HUmttQZgowAeuD2rhfiR4ptNAtWeecIi/wAKDc7k9FVRyxJ6AVwJXPTk0kc34v1YyhlEm2JTyc9a8M8bePoLp7nRU1rRNBhliYNf6hqAVsH5cqqBjxknHU4xWL8Ztf8AFvivTbrSR4O1XSxcIRbyXt8lpyejFAdzfQ8etcN8PfD8GoahpIu08P6fdeG0cvBpGgvrV1dlVVWnuADsK5YYLHG4HArspUk/ekeZWrv4Yr9PzPRH8Z/Cq5ltvD9pq/jT4mu2xYvDvhxZLPT55QoUkjJkcnGSxJra1WX4gfDXRrvXNE/Z88KeD9IsYGujcakY5rlEUZyxLbt3t1rAh8Y+ElfVvEWgfE/WvDVy8ENrq1zpfg5YikZJCDKn5CxzzmvnTxn4ubVG1LSk8Ra/4jkkvyIdSvbyRIZrUDjdASTvJ65OBjpXSoX9PP8ApHIpJPTd7Wt/wX+R2njH4v8AiX4lX9nLruoWU0ePtEdppsIjhhLgZBx95gAOT0qtZbG8XaPcTJti8qVVz0LcVz3hbQ3YhiuAMACvRItAGtXOk6VDd2thqFzdxQWVxdzLFGsrHALs3AXGS3sDXl1ZKU+VdT6WhBwpc8ntqd14c0DUvF97LZaba6hdX0kEgtFsLIzq9xt/dRuxKpGrNjLMw4BwDXpPgT4Z/H/xl4MvPD2manonwz0GzR9PvjLc/aL27c/61JpVUsOG7bFIIxmvGfjPonif4da/pfgSx+J0Pia8ln32emeFLl7SCGeUhd0755bBAGSSAeSoGDhR+GtG8L/FaP4W+K/iUdb0TWbmNrvXNHeV00y8X5BlpDtkVlJjc5Kj5W6piuuhQVKGm/pc8rFYuWIqNO/KtLXt95oa98Cr74b/ABc0bwne/FfRNLtL+yLL4lt76QW9usecwOFbcpyMKpIB3A8V2l14C/Z58KgDWPG3iH41eKZCFt9J0IuPNf0BAJxnvvJ9q888T6P8CtJ+K9np2iJ428SeFYYJY76G0SNbt7tGwDGSoJjIyGG0EEDBwa980h/F1p4TuW+FHw40v4LeGIoDJceL/F7qt8y7fvAsGcZ6ZOevGK7ak5WWr/Bf8H7jy6NKF5Win98v+B82c34h8E2mnaDar8RreL4c+FLl1fSfhX4SAk1fVpM/Iblhly2ccseP9k1d1rw78U8eHPhzpHh/RPg34P8AFzSwyabp8iXGpm2WPdLJdnl+V+XkgbiASK8q+DPiFtS1bVbp/F1l4L8SKjS674+8VTie+jUswWHT4W+YMwHLfe56qMA/Xnwb+EnhvwHpf/CQaZqN/wCJtU1i1jml1/V95vJ0b5sbX5jU5HyD0yc1zzfs9/6/r5s66a9svd0+f9P7rL1OzsdP074eeCtI8NaWBbaZp0KWsIY87R3Y9yTkn3NNtrlWRpXcKqMcFjnP+1isDx/qWZbGxXh5JAX55AFGp6wIwCnRBjI6/SuByuz1VGyVhPFd5NcbLeKQSSv/AArxtB9a6nwp4QXQtLa4mRkJG55GGWPsP6Cuj+FfwpkubcazrERM0x3RQOOEHYn3r1GLRoJdRRVTfDaNknHDy9h/wEfqfas20VY4vwx4DRZk1HU7cNcg7re1bkW47M3Yuf06D1rrL1rLRrR57+8t9Ptu8srhcn0Ge/sKoar4wX7TLZ6Ckd/dKSsl02TbwkdQCPvsPQcDue1Yun+CIr7U/wC0tUdtT1A/8vF2d5jH91F6IPZQKNeorIv2nim1v22aBpM+oZ4+1yr5UX4FuSPoK63QbG9iV59QljLuOIohhV/PmlsLZbJFCAADiraK8xbcxKYx+NXFmEzW0e+eynWVcEDgrnqPSuymkWaBZEOVcAg157AfKbBbI9PSuq0K78y2lgLZ2ncvsD1H+fWvQpu+hwTRJP1pw4T8D/Kkn604/wCrH0P8q6zmW5bkPz/gP5UJzmleMlh06DqR6VR1vWLXwvol7q1/KkVpaxmV2LDsOlYmiOJ+NfjCTw/oMWl2cgS+1IlGOeY4sfM39Pxrw5VWCJYwMLxtA9Kqx6/qXje+u/EepI4e7kLQQt/yxhz8i4+nJ9zTpLhjJtCFiOp7VwVHzyuenRXJG/VliWQQoXc7YwMk+teM/Ef4RTfEvXrHUY9cvdJhtplnENtgEsp4If7ynHHBr025afVp8cpbIecfxn/CkvZzp8OFTHf14oXu6ockpqz2PGL79nTwt4d83WLme8vNTSRpkvLu5eSZSwxsDE52+gNfPvxl8MWvw88Maprcc89hd3K/Z0+yOYyNxBC/L19TX1hrmozX92oaF5XU4jTHVuxNfLX7RsGqeIfHGnacmtLo2l6RKYhItnLdNJPjdLM6xqSADhFHcg9BzWtNuUtzlrRhGGiMbUvCOk/Bj9mDz7/VpbP4geNvLuI7CJ2LNp2//Vyr90qQN+TyGwAeDXhHhaw+13z3DruUfKuf1r0Dw/pd/pVjcSXMF74xvrq31C0tPtVtOF0+F1IFzhx+7bfuIQdmJPJFVdB8KXmnhB/Z9yEiXJJhbn1PTrW9WbjBrqzLC0lKopbJHXeEdNs7rVtM0ubULXT576Ty4WuNxBxycBFZj+A68V7/AKV+zz8QbC7sLbXdN8La38Nw/wBq1RtQRNOygcuifaJkM3ZC+1FBVdnOTXzz8OJ/jNpXjRPEXgLQNS0S4v410aG/nsgsW124+eYbVJK53DpWN8d9L+Kq65NpPjnxBqXifUVjSbybS5kvYEZicoxACIwAyRjoRWdKhyO91c3xGMdVOKi+VP0+/wDysdZ4oPiLWfHOs33wons9QFtEbf8AtTSNIijF9dNgtBp0SxbsRptXeADhCzEbwD5rc/s1/EO3037drOhSaK90+1H12ZbV5WJySFc7sDkliAPevQf2e1+JfgXwvr2o+F9a03wtNt+yiXULMz6jOcbhBaoUZwpJH3QAWPOccd54A/YR+MHxm1mDW/iVrNxotndYluptSuTc3+w87EjJ2qx/2jgehxiutzUL3aPOVP2iXKn+hxnw1tdP8Aa7FoR+KFxBpiaZI+vav8P9PkmeGOM7kjmm28DLMvmr1woYEYI9lvr4t4TstX0fR/FD6AJle18bfFXWA+nWSg83UVkzZkcdUBU84xX1z4M+C/g34N+Cm8O+HdFt7XT2XEyyASS3bEYLzOeZGPPXgdAAOK+d/iP8G9Z8L+KoNS8MeHo/H10gS30ex8SXpmsPD69GkWFvlZR8pHUqBgAjGOT2qmzvVF01c84+H3we8AfED4o6LrmhHxP4ut7Vri81fxB4jtfLtNWvCVEXkoyjcqku7duFBr651GWO2jLghVRQOOhIp/hvRtZ0nQIZvEer/wBt6yyAPOkC28SDqUiiXhEBz7nqfQYnjNri1095kX5WHOK5qlRy+R1Uqagr9zzq6v31PxLJcNykIwoPqTXq/wAJvAH/AAk+rwX2oR7tOtm3qjD75HOT7V5l4C8OXesazFG0TZlYySEjGB2FfTWt65pXwf8Ah/8Ab9QdYVbChQRljjJAA9q5tbHVpc7HUNeg0myuLu4uYbOGNS/mTEKkSj+I57D9TXmV34ruPGMf2a0E2m6B0HJW4vQerN3RD/d+83fA4rgdGm8S/G2S31vVLWTSfDQcS2GnT/K9xj7s8qn2+4h6Dk8nj1zR9Fi0xFGwO/QucHH0pW5Ruwuk6cLaGOOGFYI1UKqgDgewrooITDtAxyKrwDByUx2AqyokdsKAoHHB60iWXlc424x6jFTbyAAM+/pUFvayswzz68itCO1ZgAVX8xXRBHJN6kRjYOMHK5zgVueGGJuZB1G01nG3Ykj5cY65HNavhqEi5lHy4EZ7j1FdUNJI5J7GnN96lb7g+h/lSzRnd1X/AL6FEkbBO33T3HpXecZ//9k=" alt="Foto van Wendy Bakker" width="54" height="54"><div><b>Wendy Bakker</b><span>AI Business Process Specialist · Microsoft</span></div></div>
+      <div class="archchips"><span>Copilot Chat</span><span>Cowork</span><span>Copilot Studio</span><span>HORA · hoger onderwijs</span><span>MORA · mbo</span><span>Werkprocessen</span><span>Prompts</span></div>
+    </aside>
+  </div>
+  <a class="scrollhint" href="#journey" aria-label="Naar de studiejourney"><span class="mouse"></span>scroll of druk op →</a>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">De studiejourney</div>
+        <h2>Loop mee met de student, van <span class="grad">oriëntatie tot alumnus</span></h2>
+        <p id="lensIntro">Elke halte volgt een bedrijfsfunctie uit de referentiearchitectuur. Klik op een halte of gebruik de pijltjestoetsen.</p>
+      </div>
+    </div>
+
+    <div class="mapcard reveal">
+      <svg id="map" viewBox="0 0 1400 430" role="img" aria-label="Kaart van de studiejourney">
+        <defs>
+          <linearGradient id="roadGrad" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#8B6CFF"/><stop offset=".55" stop-color="#22D3EE"/><stop offset="1" stop-color="#F472B6"/>
+          </linearGradient>
+          <radialGradient id="walkerGrad"><stop offset="0" stop-color="#FDE68A"/><stop offset="1" stop-color="#F59E0B"/></radialGradient>
+          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <text class="zone" x="60" y="40">Instroom</text>
+        <text class="zone" x="560" y="40">Doorstroom · onderwijs</text>
+        <text class="zone" x="1160" y="40">Uitstroom</text>
+        <path id="road" class="road-base" d="M 50 300 C 150 300 170 125 290 125 S 450 315 590 315 S 750 125 870 125 S 1030 315 1150 315 S 1290 135 1355 125"/>
+        <path class="road-dash" d="M 50 300 C 150 300 170 125 290 125 S 450 315 590 315 S 750 125 870 125 S 1030 315 1150 315 S 1290 135 1355 125"/>
+        <path id="roadDone" class="road-done" d="M 50 300 C 150 300 170 125 290 125 S 450 315 590 315 S 750 125 870 125 S 1030 315 1150 315 S 1290 135 1355 125"/>
+        <g id="nodes"></g>
+        <g id="walker" aria-hidden="true">
+          <g class="bob">
+            <ellipse cx="0" cy="30" rx="16" ry="4" fill="rgba(0,0,0,.35)"/>
+            <circle r="21" fill="url(#walkerGrad)" stroke="#fff" stroke-width="3"/>
+            <text text-anchor="middle" dominant-baseline="central" font-size="22" y="1">🎓</text>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <div class="controls">
+      <div class="navbtns">
+        <button type="button" class="btn ghost" id="prevBtn">← Vorige</button>
+        <button type="button" class="btn primary" id="nextBtn">Volgende halte →</button>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+      <div class="keyhint"><kbd>←</kbd> <kbd>→</kbd> navigeren · <kbd>F</kbd> volledig scherm · <kbd>Esc</kbd> sluiten</div>
+    </div>
+
+    <div id="detail" class="detail" aria-live="polite"></div>
+
+    <div class="underhood reveal"><b>Onder de motorkap</b>
+      <span>Dataverse · één datafundament</span><span>Microsoft Entra ID · identiteit &amp; toegang</span><span>Microsoft Purview · gegevensbescherming</span><span>Power Platform-governance · beheerde omgevingen</span><span>Microsoft Fabric &amp; Power BI · inzicht</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= METHOD ================= -->
+<section id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">De werkwijze</div>
+        <h2>Van idee naar <span class="grad">werkend prototype</span> in zes stappen</h2>
+        <p>Begin bij het proces, niet bij de tool. De referentiearchitectuur geeft de gemeenschappelijke taal; de prompt wordt je procesontwerp.</p>
+      </div>
+      <button type="button" class="btn ghost" id="playBtn">▶ Speel de route af</button>
+    </div>
+    <div class="steps reveal" id="steps"><div class="line"><i id="stepLine"></i></div></div>
+    <div class="card reveal" id="stepCard"></div>
+  </div>
+</section>
+
+<!-- ================= PLATFORM ================= -->
+<section id="platform">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Waar bouw je het?</div>
+        <h2>Copilot Chat, Cowork of <span class="grad">Copilot Studio</span>?</h2>
+        <p>Hetzelfde idee kan op drie plekken landen. Vuistregel: Copilot Chat voor kennisvragen en snelle antwoorden, Cowork voor meerstappenwerk dat je delegeert, en Copilot Studio voor processen die je instellingsbreed wilt automatiseren en beheren.</p>
+      </div>
+    </div>
+    <div class="spectrum reveal"><div class="sbar"></div><div class="ends"><span>💬 <b>Ik vraag</b> · kennis en antwoorden</span><span>🧑‍💻 <b>Ik delegeer</b> · meerstappenwerk</span><span>🛠️ <b>Wij automatiseren</b> · processen en systemen</span></div></div>
+    <div class="pcards reveal" id="pcards"></div>
+    <div class="mcap reveal">Indicatieve vergelijking ter inspiratie</div>
+    <div class="ptip reveal">💡 <b>Groeipad:</b> een agent uit Agent Builder kopieer je naar Copilot Studio zodra je acties, connectors of workflows nodig hebt. En wat je in Cowork steeds opnieuw vraagt, leg je vast als eigen skill of geplande taak.</div>
+    <div class="card reveal">
+      <div class="coltitle">🧭 Keuzehulp · beantwoord drie vragen</div>
+      <div class="wizard"><div id="wizQ"></div><div class="advice" id="wizA"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STUDIO ================= -->
+<section id="studio">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Prompt-studio</div>
+        <h2>Van procesbeschrijving naar <span class="grad">agent-instructies</span></h2>
+        <p>Kies een halte, een agent en het bouwplatform. De studio zet het procesontwerp om in instructies voor Agent Builder in Copilot Chat, een opdracht voor Cowork of instructies voor Copilot Studio.</p>
+      </div>
+    </div>
+    <div class="studio reveal">
+      <div class="card">
+        <div class="field"><label for="sStation">Halte in de journey</label><select id="sStation"></select></div>
+        <div class="field"><label for="sAgent">Agent</label><select id="sAgent"></select></div>
+        <div class="field"><label>Bouwplatform</label><div class="seg" id="sBuild"><button type="button" data-v="chat">Copilot Chat</button><button type="button" data-v="cowork">Cowork</button><button type="button" data-v="studio">Copilot Studio</button></div><div class="note" id="sNote"></div></div>
+        <div class="field"><label for="sInst">Naam van de instelling</label><input id="sInst" type="text" value="Hogeschool Voorbeeld" maxlength="60"></div>
+        <div class="field"><label>Aanspreekvorm</label><div class="seg" id="sTone"><button type="button" data-v="je" class="on">je / jij</button><button type="button" data-v="u">u</button></div></div>
+        <div class="field"><label>Antwoordtaal</label><div class="seg" id="sLang"><button type="button" data-v="nl" class="on">Nederlands</button><button type="button" data-v="nlen">NL + Engels</button></div></div>
+        <div class="field"><label>Testprompts</label><div class="starters" id="sStarters"></div></div>
+      </div>
+      <div>
+        <div class="codebar"><span class="t" id="sMeta"></span><span><button type="button" class="small-btn" id="sCopy">Kopieer instructies</button></span></div>
+        <div class="code" id="sOut"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LANDSCAPE ================= -->
+<section id="landscape">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Agent-landschap</div>
+        <h2>Agents op de <span class="grad">hele referentiearchitectuur</span></h2>
+        <p>De studiejourney is het hart, maar ook onderzoek, bedrijfsvoering, besturing en de verbinding met werkveld en regio profiteren van agents. Per idee zie je of je het bouwt met Copilot Chat, Cowork of Copilot Studio, en met welke producten het samenwerkt.</p>
+      </div>
+      <div class="filterrow">
+        <div class="filters" id="filtersB"><span class="lbl">Bouwen met</span><button type="button" data-b="all" class="on">Alles</button><button type="button" data-b="chat">💬 Copilot Chat</button><button type="button" data-b="cowork">🧑‍💻 Cowork</button><button type="button" data-b="studio">🛠️ Copilot Studio</button></div>
+        <div class="filters" id="filtersF"><span class="lbl">Werkt samen met</span><button type="button" data-f="all" class="on">Alles</button><button type="button" data-f="m365">Microsoft 365</button><button type="button" data-f="d365">Dynamics 365</button><button type="button" data-f="pp">Power Platform</button></div>
+      </div>
+    </div>
+    <div class="reveal" id="mix"><div class="mixbar"><i data-mb="chat" style="background:#14B8A6"></i><i data-mb="cowork" style="background:#F59E0B"></i><i data-mb="studio" style="background:#8B6CFF"></i></div><div class="mixlegend" id="mixLegend"></div></div>
+    <div class="domains reveal" id="domains"></div>
+  </div>
+</section>
+
+<!-- ================= CLOSE ================= -->
+<section id="close">
+  <div class="wrap">
+    <div class="eyebrow reveal">Wat neem je mee?</div>
+    <h2 class="reveal">Drie lessen voor <span class="grad">je eerste agent</span></h2>
+    <div class="lessons">
+      <div class="lesson reveal"><span class="n">1</span><div class="ic">🗺️</div><h3>Begin bij het proces</h3><p>Kies één bedrijfsfunctie uit HORA of MORA en maak de frictie concreet. Pas daarna kies je het platform: Copilot Chat, Cowork of Copilot Studio.</p></div>
+      <div class="lesson reveal"><span class="n">2</span><div class="ic">✍️</div><h3>De prompt is je procesontwerp</h3><p>Rol, doel, stappen, bronnen, acties en grenzen: goede instructies zijn een werkinstructie in gewone taal.</p></div>
+      <div class="lesson reveal"><span class="n">3</span><div class="ic">🧑‍⚖️</div><h3>Mens in de lus, vanaf dag één</h3><p>Ontwerp met AVG, DPIA en de EU AI Act in gedachten. Bij toelating en beoordelen beslist altijd een mens.</p></div>
+    </div>
+    <div class="thanks reveal"><span class="grad">Dank je wel!</span></div>
+    <div class="contact reveal">
+      <img class="avatar" src="data:image/jpeg;base64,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" alt="Foto van Wendy Bakker" width="104" height="104">
+      <b>Wendy Bakker</b>
+      <span>AI Business Process Specialist · Microsoft</span>
+      <a href="mailto:Wendy.Bakker@microsoft.com">Wendy.Bakker@microsoft.com</a>
+    </div>
+    <a class="btn primary reveal" href="#journey">Terug naar de journey ↺</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Agent-ideeën zijn illustratieve voorbeelden ter inspiratie. Beschikbaarheid, functies en licenties van producten kunnen per organisatie en in de tijd verschillen. Of je een idee bouwt in Copilot Chat (Agent Builder), Cowork of Copilot Studio hangt ook af van de licenties en instellingen in jullie tenant.</p>
+    <p>HORA (Hoger Onderwijs Referentie Architectuur, SURF) en MORA (referentiearchitectuur voor het mbo) zijn sectorbrede referentiearchitecturen; de procesnamen in deze pagina zijn vereenvoudigd voor de journey.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="back" id="mBack"></div>
+  <div class="box">
+    <button type="button" class="iconbtn close" id="mClose" aria-label="Sluiten">✕</button>
+    <div id="mBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast">Gekopieerd naar het klembord ✓</div>
+<script>
+(function(){
+"use strict";
+var FAM={copilot:"Copilot",d365:"Dynamics 365",pp:"Power Platform",m365:"Microsoft 365"};
+var BUILD={
+ chat:{label:"Copilot Chat",long:"Copilot Chat · Agent Builder",icon:"💬",cls:"b-chat",color:"#14B8A6",code:"Instructies voor Agent Builder in Copilot Chat"},
+ cowork:{label:"Cowork",long:"Copilot Cowork",icon:"🧑‍💻",cls:"b-cowork",color:"#F59E0B",code:"Opdracht voor Cowork · bewaar als geplande taak of eigen skill"},
+ studio:{label:"Copilot Studio",long:"Copilot Studio",icon:"🛠️",cls:"b-studio",color:"#8B6CFF",code:"Concept-instructies voor Copilot Studio"}
+};
+function buildPill(b){var x=BUILD[b];return '<span class="build '+x.cls+'">'+x.icon+' '+x.label+'</span>';}
+function typeLabel(t){return t==="auto"?"⚡ Autonoom":"🗣️ Conversationeel";}
+function P(name,fam,how){return {name:name,fam:fam,how:how};}
+function A(o){return o;}
+
+var STATIONS=[
+{icon:"🧭",title:"Oriënteren & kiezen",short:"Oriënteren",
+ hora:"Voorlichting & werving",mora:"Instroom · voorlichting en werving",
+ who:"Aspirant-student",need:"Ik wil ontdekken welke opleiding bij mij past, zonder door twintig webpagina's te hoeven zoeken.",
+ staff:"Voorlichters en marketing willen aspirant-studenten persoonlijk benaderen en open dagen slim opvolgen.",
+ kansen:["24/7 persoonlijke antwoorden op opleidingsvragen, ook in het Engels","Gerichte opvolging na open dag en meeloopdag","Inzicht in de wervingsfunnel per opleiding"],
+ products:[P("Copilot Studio","copilot","Studiekeuze-agent op de website, gevoed met opleidingscatalogus en toelatingseisen."),P("Dynamics 365 Customer Insights – Journeys","d365","Gepersonaliseerde journeys en eventmanagement voor open dagen en meeloopdagen."),P("Power Pages","pp","Aanmeldportaal voor open dagen en proefstudeerdagen op Dataverse."),P("Power BI","pp","Dashboard van de wervingsfunnel: van interesse tot aanmelding.")],
+ agents:[A({name:"Studiekeuze-coach",build:"studio",why:"Externe doelgroep op de website en aanmelden via Power Pages: dat vraagt om Copilot Studio.",f:["pp"],type:"conv",for:"aspirant-studenten en hun ouders",desc:"Stelt verkennende vragen over interesses en ambities, matcht die met het opleidingsaanbod en plant een open dag of meeloopdag in.",trigger:"Chat op de website en sociale kanalen",knowledge:["Opleidingscatalogus en website","Toelatingseisen per opleiding","Veelgestelde vragen van studievoorlichting"],actions:["Aanmelden voor open dag (Power Pages / Dataverse)","Studiegids per mail sturen","Overdracht naar een live voorlichter"],guard:["Geeft advies, nooit een toelatingsbesluit","Vraagt alleen gegevens die nodig zijn voor de aanmelding (AVG)","Verwijst bij twijfel naar een studieadviseur"],starters:["Welke opleiding past bij iemand die van techniek én mensen houdt?","Wanneer is de volgende open dag?","Kan ik met mijn vooropleiding instromen?"]}),
+         A({name:"Open dag-concierge",build:"studio",why:"Start zelfstandig op een gebeurtenis in Dynamics 365 en voert acties uit: typisch Copilot Studio.",f:["d365"],type:"auto",for:"het team studievoorlichting",desc:"Reageert op een nieuwe open-dagregistratie: stelt een persoonlijk programma voor, stuurt herinneringen en volgt na afloop op met relevante vervolgstappen.",trigger:"Nieuwe registratie in Customer Insights – Journeys",knowledge:["Programma van de open dag","Interesseprofiel van de bezoeker","Opleidingsinformatie"],actions:["Persoonlijk dagprogramma opstellen","Follow-up journey starten","Warme leads signaleren voor voorlichters"],guard:["Alleen communicatie met toestemming (opt-in)","Een medewerker keurt nieuwe berichtsjablonen goed"],starters:["Vat de bezoekers van zaterdag samen per opleiding","Welke bezoekers hebben nog geen vervolgafspraak?"]})]},
+
+{icon:"📝",title:"Aanmelden & toelaten",short:"Aanmelden",
+ hora:"Aanmelding & toelating",mora:"Instroom · aanmelding, intake en plaatsing",
+ who:"Aanmelder",need:"Ik wil weten wat ik moet aanleveren en waar mijn aanmelding staat.",
+ staff:"Toelatingsmedewerkers willen minder handmatig dossiers controleren en sneller duidelijkheid geven.",
+ kansen:["Automatische controle op volledigheid van dossiers","Statusinformatie zonder telefoontjes of mails","Voorbereide intake- en matchingsgesprekken"],
+ products:[P("Power Pages","pp","Selfservice-portaal om documenten te uploaden en de status te volgen."),P("Power Automate + AI Builder","pp","Documentverwerking: gegevens uit diploma's en cijferlijsten halen en routeren."),P("Dynamics 365 Customer Service","d365","Elke aanmelding of vraag als dossier, met Copilot-samenvattingen voor medewerkers."),P("Copilot Studio","copilot","Agent die uitlegt wat er nodig is en de status ophaalt."),P("Copilot Cowork","copilot","Intakers laten hun gesprekken van de volgende dag automatisch voorbereiden.")],
+ risk:"EU AI Act: AI die de toelating tot onderwijs bepaalt valt in de categorie hoog risico. Laat de agent informeren en voorbereiden; een mens neemt het besluit.",
+ agents:[A({name:"Toelatingsassistent",build:"studio",why:"Externe aanmelders, authenticatie en dossierstatus uit Dataverse: Copilot Studio.",f:["pp", "d365"],type:"conv",for:"aankomende studenten, ook internationaal",desc:"Legt toelatingseisen uit, controleert of het dossier compleet is en vertelt welke stap de student nog moet zetten.",trigger:"Vraag van de aanmelder in portaal of chat",knowledge:["Toelatingsregeling en vooropleidingseisen","Procesbeschrijving aanmelding","Dossierstatus in Dataverse of het studentinformatiesysteem"],actions:["Dossierstatus ophalen","Ontbrekende documenten opvragen","Afspraak met een toelatingsmedewerker plannen"],guard:["Neemt nooit zelf een toelatingsbesluit","Menselijke beoordeling bij elke afwijking","Geen gevoelige persoonsgegevens in de chat"],starters:["Wat moet ik nog aanleveren?","Wordt mijn buitenlandse diploma erkend?","Wanneer hoor ik of ik ben toegelaten?"]}),
+         A({name:"Intake-voorbereider",build:"cowork",why:"Persoonlijk, terugkerend voorbereidingswerk in agenda, bestanden en Word: Cowork doet het vóór je eerste gesprek.",f:["m365"],type:"auto",for:"studieloopbaanbegeleiders en intakers",desc:"Bundelt intakevragenlijst, vooropleiding en motivatie tot een gespreksvoorbereiding met suggesties voor gespreksvragen.",trigger:"Geplande taak: elke werkdag om 07.30 uur, op basis van de intakes in je agenda",knowledge:["Intakeformulieren in SharePoint of Forms","Aanmeldgegevens in een gedeelde map of via een plugin","Gespreksleidraad studiekeuzecheck"],actions:["Per intake een gespreksvoorbereiding in Word klaarzetten","Aandachtspunten markeren","Na het gesprek een conceptverslag maken uit je notities"],guard:["Ondersteunt het gesprek; geeft geen plaatsingsadvies","Transparant naar de student over AI-gebruik"],starters:["Bereid mijn intakes van morgen voor","Welke aandachtspunten zie je bij deze aanmelder?"]})]},
+
+{icon:"🚀",title:"Inschrijven & starten",short:"Starten",
+ hora:"Inschrijving & introductie",mora:"Instroom · inschrijving en onderwijsovereenkomst",
+ who:"Eerstejaars",need:"Ik ben ingeschreven. Hoe kom ik aan mijn rooster, mijn accounts en mijn plek in de groep?",
+ staff:"Servicedesks willen de piek in vragen rond de start van het studiejaar opvangen.",
+ kansen:["Soepele eerste weken met één aanspreekpunt","Minder piekbelasting op servicedesk en IT","Snellere binding met studiegenoten en docenten"],
+ products:[P("Microsoft 365 Copilot Chat","copilot","Veilige AI-chat met zakelijke gegevensbescherming voor studenten en medewerkers."),P("Copilot Studio","copilot","Onboarding-agent in Teams die de weg wijst in de eerste weken."),P("Power Automate","pp","Accounts, groepen en welkomstberichten automatisch klaarzetten na inschrijving."),P("Power Apps","pp","Introductie-app met planning, checklist en mentorgroep.")],
+ agents:[A({name:"Onboarding-buddy",build:"studio",why:"Voor alle eerstejaars en met acties zoals afspraken plannen: Copilot Studio. Een eenvoudige vraag-en-antwoordversie start je in Copilot Chat.",f:["m365", "pp"],type:"conv",for:"eerstejaars studenten",desc:"Persoonlijke gids voor de eerste weken: rooster, studieplek, introductie, regels en waar je hulp vindt.",trigger:"Chat in Teams of de studentenapp",knowledge:["Introductieprogramma","Studentenstatuut en huisregels","Faciliteiten en IT-handleidingen"],actions:["Checklist eerste week bijhouden","Afspraak met mentor of SLB'er plannen","Doorverwijzen naar de studentendecaan"],guard:["Herkent zorgsignalen en verwijst warm door","Geeft geen medisch of juridisch advies"],starters:["Waar vind ik mijn rooster?","Hoe log ik in op de leeromgeving?","Wie is mijn studieloopbaanbegeleider?"]}),
+         A({name:"IT- en facilitair wegwijzer",build:"studio",why:"Wachtwoordreset en meldingen zijn acties via flows en connectors: Copilot Studio.",f:["pp"],type:"conv",for:"studenten en medewerkers",desc:"Lost veelvoorkomende vragen op over wachtwoord, wifi, printen en ruimtes, en maakt anders direct een melding aan.",trigger:"Vraag in Teams of op het intranet",knowledge:["IT-kennisbank","Facilitaire handleidingen"],actions:["Wachtwoordreset via Power Automate","Melding aanmaken bij de servicedesk","Studieplek reserveren"],guard:["Identiteitsverificatie via Microsoft Entra ID","Escaleert na twee mislukte oplossingen"],starters:["Ik kan niet printen","Reserveer een projectruimte voor donderdag"]})]},
+
+{icon:"🧩",title:"Onderwijs ontwerpen",short:"Ontwerpen",
+ hora:"Onderwijsontwikkeling",mora:"Ontwikkelen onderwijs · van kwalificatiedossier naar programma",
+ who:"Docent",need:"Ik wil een samenhangend programma ontwerpen waarin leeruitkomsten, activiteiten en toetsing op elkaar aansluiten.",
+ staff:"Opleidingsmanagers willen ontwerpkeuzes navolgbaar vastleggen voor kwaliteitszorg en accreditatie of inspectie.",
+ kansen:["Constructive alignment controleren met AI","Sneller lesmateriaal en varianten maken (niveaus, talen, toegankelijkheid)","Hergebruik van open leermaterialen"],
+ products:[P("Microsoft 365 Copilot","copilot","Lesplannen, casussen en presentaties in Word en PowerPoint, en diepgaand bronnenonderzoek met de Researcher-agent."),P("Copilot Chat · Agent Builder","copilot","Zonder code een ontwerpagent bouwen op jullie onderwijsvisie, OER of kwalificatiedossier."),P("Copilot Cowork","copilot","Wekelijks nieuwe bronnen en open leermaterialen laten verzamelen en in Teams laten delen."),P("Power Automate","pp","Goedkeuringsroute voor nieuwe modules en wijzigingen in de OER.")],
+ agents:[A({name:"Curriculum-ontwerper",build:"chat",why:"Vragen beantwoorden op basis van vaste documenten, voor een team: snel gebouwd met Agent Builder in Copilot Chat.",f:["m365"],type:"conv",for:"docenten en onderwijsontwikkelaars",desc:"Helpt leeruitkomsten formuleren, toetst constructive alignment en stelt leeractiviteiten voor die passen bij jullie onderwijsvisie.",trigger:"Agent in Microsoft 365 Copilot Chat, gedeeld met het docententeam",knowledge:["Onderwijsvisie en didactisch model","OER of kwalificatiedossier","Bestaande modulebeschrijvingen"],actions:["Concept-moduleplan opstellen","Toetsmatrijs als tabel voorstellen","Afstemmingsmatrix van leeruitkomsten genereren"],guard:["De docent blijft eigenaar van het ontwerp","Bronvermelding bij elk voorstel","Respecteert auteursrecht en licenties"],starters:["Formuleer leeruitkomsten op bachelorniveau voor deze module","Klopt de alignment tussen mijn leerdoelen en toetsen?"]}),
+         A({name:"Leermateriaal-scout",build:"cowork",why:"Terugkerend onderzoek met een overzicht in Teams: een geplande taak in Cowork.",f:["m365"],type:"auto",for:"docententeams",desc:"Zoekt periodiek nieuwe open leermaterialen en actuele bronnen bij jullie modules en stelt ze voor met metadata en licentie.",trigger:"Geplande taak: elke maandag om 08.00 uur",knowledge:["Modulebeschrijvingen","Repositories met open leermaterialen","Vakliteratuur"],actions:["Overzicht met nieuwe bronnen posten in het Teams-kanaal van het team","Metadata en licentie bijhouden in een Excel-overzicht"],guard:["Alleen bronnen met een duidelijke licentie","Het docententeam beslist over opname"],starters:["Wat is er nieuw voor de module Data-ethiek?"]})]},
+
+{icon:"🗓️",title:"Plannen & roosteren",short:"Roosteren",
+ hora:"Onderwijslogistiek · plannen en roosteren",mora:"Verzorgen onderwijs · plannen en roosteren",
+ who:"Student",need:"Ik wil een rooster dat klopt, en direct weten als er iets verandert.",
+ staff:"Roosteraars en teams willen wijzigingen sneller verwerken en ruimtes slimmer benutten.",
+ kansen:["Proactieve meldingen bij roosterwijzigingen","Inzicht in bezetting van ruimtes en inzet van docenten","Minder handwerk bij ruil- en vervangingsverzoeken"],
+ products:[P("Power Apps","pp","App voor ruil- en vervangingsverzoeken van docenten."),P("Power Automate","pp","Wijzigingen uit het roostersysteem automatisch doorzetten naar Teams en Outlook."),P("Power BI","pp","Bezetting van ruimtes en inzet van docenten in één oogopslag, met vragen in gewone taal via Copilot."),P("Copilot Cowork","copilot","Zoekt en boekt ruimtes in Outlook en vat roosterwijzigingen voor je samen.")],
+ agents:[A({name:"Roosterwijzigingsagent",build:"studio",why:"Een trigger vanuit het roostersysteem en meldingen aan veel mensen: Copilot Studio.",f:["pp", "m365"],type:"auto",for:"studenten, docenten en het roosterbureau",desc:"Detecteert uitval of een wijziging, zoekt een alternatieve ruimte of tijd en informeert alle betrokkenen in hun eigen kanaal.",trigger:"Wijziging in het roostersysteem (connector)",knowledge:["Roosterdata","Ruimtecatalogus","Roosterregels en afspraken"],actions:["Alternatief voorstellen aan de roosteraar","Melding sturen via Teams of de app","Agenda's bijwerken"],guard:["De roosteraar keurt alternatieven goed","Logboek van elke wijziging"],starters:["Welke lessen vallen morgen uit en wat is het alternatief?"]}),
+         A({name:"Ruimtezoeker",build:"cowork",why:"Zoeken en boeken in Outlook namens jou: een opdracht voor Cowork.",f:["m365"],type:"conv",for:"docenten en medewerkers",desc:"Vindt en boekt een geschikte ruimte op basis van groepsgrootte, faciliteiten en tijd, en stuurt de uitnodiging naar de deelnemers.",trigger:"Opdracht aan Cowork, bijvoorbeeld: zoek een lokaal voor 30 studenten op donderdagmiddag",knowledge:["Ruimtes als Outlook-resources met capaciteit en faciliteiten","Reserveringsregels"],actions:["Beschikbaarheid in Outlook controleren","Ruimte boeken en de uitnodiging versturen"],guard:["Onderwijs heeft voorrang op overige activiteiten","Boekt pas na jouw akkoord"],starters:["Ik zoek een lokaal voor 30 studenten met hybride opstelling"]})]},
+
+{icon:"💡",title:"Leren & ontwikkelen",short:"Leren",
+ hora:"Onderwijs verzorgen",mora:"Verzorgen onderwijs · leeractiviteiten en lessen",
+ who:"Student",need:"Ik wil hulp op het moment dat ik vastloop, ook om 23.00 uur voor de deadline.",
+ staff:"Docenten willen meer tijd voor persoonlijke begeleiding en betere feedback.",
+ kansen:["Persoonlijke oefening en uitleg op maat","Snellere, rijkere feedback op basis van rubrics","AI-geletterdheid als leerdoel"],
+ products:[P("Microsoft 365 Copilot Chat","copilot","Veilige AI voor studenten met zakelijke gegevensbescherming."),P("Microsoft 365 Copilot","copilot","Voor docenten: lesmateriaal, quizvragen en differentiatie in Word en PowerPoint."),P("Copilot Chat · Agent Builder","copilot","De docent bouwt zonder code een vak-tutor op eigen cursusmateriaal en deelt die met de groep."),P("Copilot Studio","copilot","Doorgroeien: de tutor in de leeromgeving aanbieden, met koppelingen en monitoring.")],
+ risk:"EU AI Act: AI die leerresultaten beoordeelt valt in de categorie hoog risico. Laat de agent feedback voorbereiden; de docent beoordeelt.",
+ agents:[A({name:"Vak-tutor",build:"chat",why:"De docent bouwt hem zonder code op eigen cursusmateriaal en deelt hem met de groep. Inzetten in de leeromgeving? Dan Copilot Studio.",f:["m365"],type:"conv",for:"studenten",desc:"Socratische tutor die hints en vervolgvragen geeft in plaats van kant-en-klare antwoorden, gebaseerd op het cursusmateriaal.",trigger:"Agent in Microsoft 365 Copilot Chat, door de docent gedeeld met de groep",knowledge:["Cursusmateriaal en colleges","Oefenopgaven met uitwerkingen (alleen voor de agent)","Didactische richtlijnen van de docent"],actions:["Oefenvraag genereren","Begrip checken met een korte quiz","Verwijzen naar het spreekuur of vragenforum van de docent"],guard:["Maakt geen opdrachten voor de student","Volgt de richtlijnen voor verantwoord AI-gebruik van de opleiding","Geeft aan wanneer iets buiten de stof valt"],starters:["Ik snap regressieanalyse niet, help me op weg","Overhoor me over hoofdstuk 3"]}),
+         A({name:"Feedback-assistent",build:"chat",why:"Persoonlijke assistent op basis van rubric en voorbeelden: Agent Builder in Copilot Chat.",f:["m365"],type:"conv",for:"docenten",desc:"Maakt concept-feedback op inleveringen aan de hand van de rubric; de docent bewerkt, beoordeelt en verstuurt.",trigger:"Agent in Microsoft 365 Copilot Chat; de docent voegt de inlevering toe",knowledge:["Rubric en beoordelingscriteria","Opdrachtomschrijving","Voorbeelden van goede feedback"],actions:["Feedback-concept per criterium","Feedforward-suggesties"],guard:["Geeft geen cijfer","De docent beoordeelt en verstuurt altijd zelf"],starters:["Geef feedforward op deze inleiding op basis van de rubric"]})]},
+
+{icon:"🤝",title:"Begeleiden & welzijn",short:"Begeleiden",
+ hora:"Studentbegeleiding & studievoortgang",mora:"Begeleiden · loopbaan, studievoortgang en zorg",
+ who:"Student",need:"Ik wil snel antwoord op mijn vragen, en hulp voordat ik vastloop.",
+ staff:"Studentenservice en SLB'ers willen een volledig beeld van vragen en tijdig kunnen signaleren.",
+ kansen:["Eén studentenservicecentrum voor alle vragen en dossiers","Vroegsignalering van studievertraging","Meer tijd voor het echte gesprek"],
+ products:[P("Dynamics 365 Customer Service","d365","Casemanagement voor studentvragen, met Copilot voor samenvattingen en conceptantwoorden."),P("Dynamics 365 Contact Center","d365","Chat, telefoon, mail en sociale kanalen in één omgeving met AI-routering."),P("Power BI","pp","Dashboards voor studievoortgang en studiesucces voor teams en management."),P("Copilot Studio","copilot","Eerstelijns studentenservice-agent met naadloze overdracht aan medewerkers.")],
+ agents:[A({name:"Studentenservice-agent",build:"studio",why:"Meerdere kanalen, overdracht aan medewerkers in Dynamics 365 en authenticatie: Copilot Studio.",f:["d365"],type:"conv",for:"alle studenten",desc:"Beantwoordt eerstelijnsvragen over regelingen, inschrijving, studievoortgang en voorzieningen en draagt over aan een medewerker met volledige context.",trigger:"Chat, mail of telefoon via het contactcenter",knowledge:["OER en studentenstatuut","Kennisbank studentenservice","Dossier in Dynamics 365"],actions:["Dossier aanmaken of bijwerken","Overdracht aan een medewerker met samenvatting","Afspraak inplannen"],guard:["Herkent crisissignalen en verwijst direct naar hulp","Authenticatie vóór persoonlijke informatie"],starters:["Hoeveel studiepunten heb ik nodig voor mijn propedeuse?","Ik wil een afspraak met de studentendecaan"]}),
+         A({name:"Studiesucces-signaleerder",build:"studio",why:"Werkt zelfstandig op gevoelige data, met DPIA, logging en beheer: Copilot Studio.",f:["pp"],type:"auto",for:"studieloopbaanbegeleiders",desc:"Signaleert wekelijks patronen zoals gemiste deadlines of dalende voortgang en stelt de SLB'er een gesprek voor met een voorbereide context.",trigger:"Wekelijkse planning op studievoortgangsdata",knowledge:["Studievoortgang en resultaten","Aanwezigheid (waar toegestaan)","Begeleidingsafspraken"],actions:["Signaal en gespreksvoorstel naar de SLB'er","Notitie vastleggen in het begeleidingsdossier"],guard:["DPIA en transparantie richting studenten","Signaleert, maar labelt of beoordeelt studenten niet","De SLB'er bepaalt altijd de vervolgstap"],starters:["Welke studenten uit mijn groep kan ik deze week beter even spreken?"]})]},
+
+{icon:"🏢",title:"Stage & praktijk",short:"Stage",
+ hora:"Werkplekleren, stage & werkveld",mora:"Beroepspraktijkvorming (bpv)",
+ who:"Student",need:"Ik zoek een stageplek die past bij mijn profiel, en wil dat de afspraken goed geregeld zijn.",
+ staff:"Stagebureaus willen relaties met leerbedrijven en werkveldpartners professioneel beheren.",
+ kansen:["Betere match tussen student en stageplek","Snellere praktijkovereenkomsten en evaluaties","Duurzame relaties met werkveldpartners"],
+ products:[P("Dynamics 365 Sales","d365","Relatiebeheer met leerbedrijven en werkveldpartners, met Copilot-samenvattingen."),P("Power Pages","pp","Stageportaal voor studenten, bedrijven en praktijkopleiders."),P("Power Automate","pp","Praktijkovereenkomst opstellen, laten ondertekenen en archiveren."),P("Copilot Studio","copilot","Agent die stages matcht en begeleiders ondersteunt."),P("Copilot Cowork","copilot","Stagedocenten laten wekelijks logboeken samenvatten en herinneringen versturen.")],
+ agents:[A({name:"Stagematch-agent",build:"studio",why:"Externe partijen in het stageportaal en data in Dataverse: Copilot Studio.",f:["pp", "d365"],type:"conv",for:"studenten en stagecoördinatoren",desc:"Vergelijkt profiel, leerdoelen en voorkeuren van de student met beschikbare plekken en geeft onderbouwde suggesties.",trigger:"Chat in het stageportaal",knowledge:["Stageplaatsen in Dataverse","Leerdoelen en competentieprofiel","Ervaringen van eerdere stagiairs"],actions:["Shortlist opstellen","Sollicitatie klaarzetten","Kennismaking plannen"],guard:["Geen selectie op beschermde kenmerken","Student en bedrijf beslissen zelf"],starters:["Welke stages passen bij mijn interesse in duurzame energie?"]}),
+         A({name:"Praktijkbegeleider-agent",build:"cowork",why:"Wekelijks logboeken samenvatten en herinneringen mailen voor jouw stagiairs: Cowork.",f:["m365"],type:"auto",for:"stagedocenten en praktijkopleiders",desc:"Volgt logboeken en reflecties, herinnert aan evaluatiemomenten en vat de voortgang samen voor het driegesprek.",trigger:"Geplande taak elke vrijdag, plus bij binnenkomende logboekmails",knowledge:["Stageplan en leerdoelen","Logboeken en reflecties in OneDrive of Teams","Evaluatieformulieren"],actions:["Herinneringen per mail sturen","Voortgangssamenvatting per stagiair maken","Evaluatieformulier klaarzetten voor het driegesprek"],guard:["Beoordeling blijft bij de begeleiders","Alleen zichtbaar voor direct betrokkenen"],starters:["Vat de voortgang van mijn stagiairs van deze week samen"]})]},
+
+{icon:"✅",title:"Toetsen & beoordelen",short:"Toetsen",
+ hora:"Toetsing & examinering",mora:"Examinering",
+ who:"Docent",need:"Ik wil valide en betrouwbare toetsen maken zonder eindeloos items te schrijven.",
+ staff:"Examencommissies willen verzoeken zorgvuldig én sneller afhandelen.",
+ kansen:["Itembanken gekoppeld aan leeruitkomsten","Toetsanalyses die direct inzicht geven","Snellere afhandeling van verzoeken aan de examencommissie"],
+ products:[P("Copilot Chat · Agent Builder","copilot","Toetsconstructie-agent op toetsmatrijs en toetsbeleid, zonder code gebouwd."),P("Power BI","pp","Toets- en itemanalyses inzichtelijk maken voor docenten en toetscommissie."),P("Power Automate","pp","Workflow voor verzoeken aan de examencommissie, met termijnbewaking."),P("Copilot Studio","copilot","Examencommissie-assistent met formulieren, termijnbewaking en dossiers.")],
+ risk:"EU AI Act: AI die leerresultaten beoordeelt valt in de categorie hoog risico. Beoordelen en besluiten blijven bij docent en examencommissie.",
+ agents:[A({name:"Toetsconstructie-assistent",build:"chat",why:"Kennisagent op toetsmatrijs en toetsbeleid voor een vaste groep: Agent Builder in Copilot Chat.",f:["m365"],type:"conv",for:"docenten en toetsconstructeurs",desc:"Stelt toetsitems voor die passen bij de toetsmatrijs en het beoogde niveau, inclusief afleiders en antwoordmodel.",trigger:"Agent in Microsoft 365 Copilot Chat, gedeeld met toetsconstructeurs",knowledge:["Toetsmatrijs en leeruitkomsten","Toetsbeleid","Bestaande itembank"],actions:["Items uitwerken met antwoordmodel","Toetsmatrijs vullen","Reviewchecklist toepassen"],guard:["Items altijd via het vier-ogenprincipe","Geen echte toetsvragen buiten de beveiligde omgeving"],starters:["Maak vijf casusvragen op toepassingsniveau voor leeruitkomst 3"]}),
+         A({name:"Examencommissie-assistent",build:"studio",why:"Een formeel proces met formulieren, termijnbewaking en dossiers: Copilot Studio met agent flows.",f:["pp"],type:"auto",for:"secretariaat en leden van de examencommissie",desc:"Controleert inkomende verzoeken (vrijstelling, extra kans, voorzieningen) op volledigheid, vat ze samen en zoekt vergelijkbare eerdere besluiten.",trigger:"Nieuw verzoek via formulier of portaal",knowledge:["OER en regels en richtlijnen van de examencommissie","Eerdere besluiten (geanonimiseerd)"],actions:["Dossier compleet maken","Samenvatting en precedenten voor de vergadering","Termijnbewaking"],guard:["Het besluit ligt altijd bij de examencommissie","Alleen geanonimiseerde precedenten"],starters:["Welke verzoeken staan op de agenda en wat ontbreekt er nog?"]})]},
+
+{icon:"🎓",title:"Afstuderen & diplomeren",short:"Diplomeren",
+ hora:"Diplomering & afstuderen",mora:"Diplomeren en uitstroom",
+ who:"Afstudeerder",need:"Ik wil zeker weten dat ik alles heb afgerond en weten wanneer ik mijn diploma krijg.",
+ staff:"De studentenadministratie wil foutloos en tijdig diplomeren.",
+ kansen:["Vroeg inzicht in ontbrekende onderdelen","Minder handmatige controles","Soepele planning van diploma-uitreikingen"],
+ products:[P("Power Automate","pp","Diplomaproces met controles, goedkeuringen en uitnodigingen."),P("Power Apps","pp","App waarmee administratie en examencommissie diplomadossiers aftekenen."),P("Copilot Studio","copilot","Diplomacheck-agent met koppeling naar het studentinformatiesysteem."),P("Copilot Chat · Agent Builder","copilot","Afstudeercoach op basis van de afstudeerhandleiding, gedeeld met afstudeerders.")],
+ agents:[A({name:"Diplomacheck-agent",build:"studio",why:"Werkt zelfstandig op resultaten uit het studentinformatiesysteem: Copilot Studio met connectors.",f:["pp"],type:"auto",for:"de studentenadministratie",desc:"Controleert per student of alle onderdelen van het examenprogramma zijn behaald en signaleert ontbrekende resultaten ruim voor de diplomeringsdatum.",trigger:"Planning richting de diplomeringsronde",knowledge:["Examenprogramma","Resultaten uit het studentinformatiesysteem"],actions:["Lijst met aandachtspunten","Student en SLB'er informeren","Diplomadossier klaarzetten"],guard:["Administratie en examencommissie stellen vast","Volledig logboek"],starters:["Welke studenten missen nog resultaten voor de zomerronde?"]}),
+         A({name:"Afstudeercoach",build:"chat",why:"Coaching op basis van de afstudeerhandleiding, gedeeld met afstudeerders: Agent Builder in Copilot Chat.",f:["m365"],type:"conv",for:"afstudeerders",desc:"Helpt bij planning, onderzoeksopzet en reflectie, en wijst op de regels voor afstuderen en verantwoord AI-gebruik.",trigger:"Agent in Microsoft 365 Copilot Chat, gedeeld met afstudeerders",knowledge:["Afstudeerhandleiding","Bronnen over onderzoeksmethoden","Richtlijnen voor AI-gebruik"],actions:["Afstudeerplanning met mijlpalen maken","Feedback geven op onderzoeksopzet en planning"],guard:["Schrijft geen scriptie-onderdelen voor de student","Bevordert academische integriteit"],starters:["Help me een planning te maken voor mijn afstudeeronderzoek"]})]},
+
+{icon:"♾️",title:"Alumni & leven lang ontwikkelen",short:"Alumni & LLO",
+ hora:"Alumnirelaties & leven lang ontwikkelen",mora:"Verbinden met maatschappij · LLO en alumni",
+ who:"Alumnus",need:"Ik wil verbonden blijven en me blijven ontwikkelen naast mijn werk.",
+ staff:"Instellingen willen alumni betrekken en een relevant aanbod voor leven lang ontwikkelen bieden.",
+ kansen:["Persoonlijk LLO-aanbod op basis van loopbaan","Actief alumninetwerk van ambassadeurs en gastdocenten","Inzicht in de behoefte van de arbeidsmarkt"],
+ products:[P("Dynamics 365 Customer Insights","d365","Volledig klantbeeld en gepersonaliseerde journeys voor alumni en LLO-deelnemers."),P("Dynamics 365 Sales","d365","Maatwerktrajecten en contractonderwijs voor werkgevers beheren."),P("Power Pages","pp","Alumni- en LLO-portaal met microcredentials en inschrijving."),P("Copilot Studio","copilot","Loopbaancoach-agent voor alumni en werkenden.")],
+ agents:[A({name:"LLO-loopbaancoach",build:"studio",why:"Externe doelgroep op het LLO-portaal, met aanmelden als actie: Copilot Studio.",f:["pp", "d365"],type:"conv",for:"alumni en werkenden",desc:"Verkent loopbaanwensen en adviseert passende modules, microcredentials of maatwerktrajecten.",trigger:"Chat op het LLO-portaal",knowledge:["LLO-aanbod en microcredentials","Arbeidsmarktinformatie","Toelatings- en financieringsregels"],actions:["Leerpad voorstellen","Aanmelden voor een module","Contact met een adviseur"],guard:["Transparant over kosten en voorwaarden","Geen garanties op loopbaanuitkomsten"],starters:["Welke modules helpen mij richting data-analist?"]}),
+         A({name:"Alumni-netwerkagent",build:"studio",why:"Werkt met alumniprofielen en journeys in Dynamics 365: Copilot Studio.",f:["d365"],type:"auto",for:"alumnibureau en opleidingen",desc:"Koppelt vragen van opleidingen (gastcollege, stage, mentor) aan geschikte alumni en zet een persoonlijke uitnodiging klaar.",trigger:"Nieuwe vraag van een opleiding",knowledge:["Alumniprofielen (met toestemming)","Activiteitenkalender"],actions:["Shortlist van alumni","Uitnodiging via Customer Insights – Journeys"],guard:["Alleen alumni die toestemming gaven","Een medewerker keurt uitnodigingen goed"],starters:["Zoek drie alumni voor een gastcollege over cybersecurity"]})]}
+];
+
+var METHOD=[
+ {icon:"🗺️",t:"Kies het proces",d:"Start in HORA of MORA: kies één bedrijfsfunctie of hoofdproces en maak de procesketen concreet met actoren, triggers en informatieobjecten.",tip:"Vraag Copilot: “Beschrijf het proces ‘aanmelding & toelating’ als stappen met actor, trigger, input en output.”",out:"Procesplaat met actoren en informatiestromen"},
+ {icon:"🔍",t:"Vind de frictie",d:"Waar zit het wachten, zoeken, overtypen of doorverwijzen? Maak het meetbaar: volume, doorlooptijd en ervaring van student en medewerker.",tip:"“Welke stappen in dit proces zijn repetitief, kennisintensief of foutgevoelig? Rangschik op impact.”",out:"Kansenkaart en waardehypothese"},
+ {icon:"🧠",t:"Ontwerp & kies het platform",d:"Bepaal rol, doelgroep, kanaal en of de agent conversationeel of autonoom werkt. Kies dan het bouwplatform: Copilot Chat (Agent Builder), Cowork of Copilot Studio. En leg vast wat de agent níet doet.",tip:"Gebruik de keuzehulp hieronder: voor wie is het, wat moet het doen en wanneer moet het werken?",out:"Agent-canvas met gekozen bouwplatform"},
+ {icon:"✍️",t:"Schrijf instructies & prompts",d:"Instructies zijn je procesontwerp in gewone taal: rol, doel, werkwijze in stappen, toon, grenzen en voorbeelden. Maak ook testprompts.",tip:"Gebruik de Prompt-studio hieronder en verfijn met echte vragen van studenten en medewerkers.",out:"Agent-instructies en testset"},
+ {icon:"🔌",t:"Verbind kennis & acties",d:"Koppel kennisbronnen (SharePoint, website, Dataverse). In Copilot Studio voeg je acties toe via connectors, agent flows en Power Automate; Cowork breid je uit met skills en plugins.",tip:"Begin met één kennisbron en één actie. Breid pas uit als de basis betrouwbaar antwoordt.",out:"Werkend prototype in Copilot Chat, Cowork of Copilot Studio"},
+ {icon:"🛡️",t:"Test, evalueer & borg",d:"Evalueer met testsets, toets op verantwoorde AI, AVG en DPIA, check de EU AI Act-categorie en beheer via Power Platform-governance.",tip:"“Bedenk twintig lastige of misleidende vragen voor deze agent en beoordeel de antwoorden op juistheid en toon.”",out:"Go/no-go voor een pilot"}
+];
+
+var DOMAINS=[
+ {icon:"🎓",t:"Onderwijs",sub:"De studiejourney · klik op een agent voor de blauwdruk",journey:true},
+ {icon:"🔬",t:"Onderzoek",sub:"Van subsidie tot open science",items:[
+   {n:"Subsidie-scout",d:"Zoekt wekelijks nieuwe calls en matcht ze met de expertise van onderzoeksgroepen.",f:["m365"],b:"cowork",why:"Terugkerend diepgaand onderzoek met een overzicht per mail: een geplande taak in Cowork."},
+   {n:"DMP-assistent",d:"Helpt onderzoekers een datamanagementplan op te stellen volgens de richtlijnen van de financier.",f:["m365"],b:"chat",why:"Vragen beantwoorden op basis van vaste richtlijnen en sjablonen: Agent Builder in Copilot Chat."},
+   {n:"Projectportfolio-agent",d:"Bewaakt budget, uren en mijlpalen van onderzoeks- en praktijkprojecten.",f:["d365"],p:"Dynamics 365 Project Operations",b:"studio",why:"Werkt met projectdata in Dynamics 365 en signaleert zelfstandig: Copilot Studio."}]},
+ {icon:"🏛️",t:"Bedrijfsvoering",sub:"Financiën, HR, facilitair, IT en inkoop",items:[
+   {n:"Factuur- en declaratieagent",d:"Leest facturen en declaraties uit, matcht ze met inkooporders en legt uitzonderingen voor.",f:["d365","pp"],p:"Dynamics 365 Finance · AI Builder",b:"studio",why:"Zelfstandige verwerking met acties in het financiële systeem: Copilot Studio met flows."},
+   {n:"HR-wegwijzer",d:"Beantwoordt vragen van medewerkers over verlof, cao en regelingen, met bronvermelding.",f:["m365"],b:"chat",why:"Antwoorden uit cao, regelingen en het HR-portaal: snel gebouwd met Agent Builder."},
+   {n:"Medewerker-onboarding",d:"Begeleidt nieuwe medewerkers door hun eerste weken en zet taken en toegang klaar.",f:["pp","m365"],b:"studio",why:"Voor alle nieuwe medewerkers, met taken en accounts via flows: Copilot Studio."},
+   {n:"Facilitaire meldingen",d:"Neemt meldingen aan, plant monteurs in en houdt melders op de hoogte.",f:["d365","pp"],p:"Dynamics 365 Field Service · Power Apps",b:"studio",why:"Meldingen en planning in Dynamics 365 Field Service: Copilot Studio."},
+   {n:"Contractbewaker",d:"Vat contracten samen en bewaakt verloop- en opzegtermijnen.",f:["m365"],b:"cowork",why:"Maandelijks termijnen checken en de eigenaar mailen: een geplande taak in Cowork."}]},
+ {icon:"🧭",t:"Besturing & kwaliteit",sub:"Sturen, verantwoorden, verbeteren",items:[
+   {n:"Accreditatie-assistent",d:"Verzamelt bewijs en schrijft mee aan de zelfevaluatie voor accreditatie of inspectie.",f:["m365"],b:"cowork",why:"Bewijs uit bestanden, mail en Teams bundelen tot een concept in Word: meerstappenwerk voor Cowork."},
+   {n:"Bestuurssecretariaat-assistent",d:"Verzamelt vergaderstukken, stelt de agenda op en verwerkt actiepunten uit het verslag.",f:["m365"],b:"cowork",why:"Werk over agenda, mail, bestanden en Teams heen, met jouw akkoord vóór verzending: Cowork."},
+   {n:"Beleidsscan-agent",d:"Toetst nieuw beleid aan wet- en regelgeving en interne kaders.",f:["m365"],b:"chat",why:"Vaste kaders en regelgeving als kennisbron: Agent Builder in Copilot Chat."},
+   {n:"Stuurinformatie-agent",d:"Beantwoordt vragen over studentaantallen, rendement en tevredenheid in gewone taal.",f:["pp"],p:"Power BI · Microsoft Fabric",b:"studio",why:"Ontsluit Power BI- en Fabric-data met beheer en toegangsrechten: Copilot Studio."}]},
+ {icon:"🌍",t:"Werkveld & regio",sub:"Verbinden met maatschappij en bedrijfsleven",items:[
+   {n:"Contractonderwijs-agent",d:"Stelt maatwerkvoorstellen op voor werkgevers en volgt de pijplijn.",f:["d365"],p:"Dynamics 365 Sales",b:"studio",why:"Pijplijn in Dynamics 365 Sales en externe opdrachtgevers: Copilot Studio."},
+   {n:"Partnerportaal-assistent",d:"Beantwoordt vragen van leerbedrijven en werkveldpartners over samenwerking.",f:["pp"],p:"Power Pages",b:"studio",why:"Externe partners via een portaal, met authenticatie: Copilot Studio."},
+   {n:"Arbeidsmarktradar",d:"Signaleert regionale arbeidsmarkttrends als input voor het opleidingsaanbod.",f:["m365"],b:"cowork",why:"Maandelijks onderzoek, opgeleverd als rapport: een geplande taak in Cowork."},
+   {n:"Beroepsprofiel-vertaler",d:"Vertaalt beroepsprofielen en signalen uit het werkveld naar concept-leeruitkomsten.",f:["m365"],b:"chat",why:"Werkt op vaste documenten zoals beroepsprofielen: Agent Builder in Copilot Chat."}]}
+];
+
+/* ---------- helpers ---------- */
+function $(s,c){return (c||document).querySelector(s);}
+function $$(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));}
+function esc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var lens="hora", cur=0;
+var LENS={hora:{name:"HORA",long:"Hoger Onderwijs Referentie Architectuur",other:"mora",intro:"Elke halte volgt een bedrijfsfunctie uit de HORA, de referentiearchitectuur voor het hoger onderwijs (SURF). Klik op een halte of gebruik de pijltjestoetsen."},
+         mora:{name:"MORA",long:"referentiearchitectuur voor het mbo",other:"hora",intro:"Elke halte volgt een hoofdproces uit de MORA, de referentiearchitectuur voor het mbo. Klik op een halte of gebruik de pijltjestoetsen."}};
+function toast(msg){var t=$("#toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show");},1800);}
+function copyText(txt){
+  function fallback(){var ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Gekopieerd naar het klembord ✓");}catch(e){toast("Kopiëren lukte niet");}document.body.removeChild(ta);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){toast("Gekopieerd naar het klembord ✓");},fallback);}else{fallback();}
+}
+
+/* ---------- counters ---------- */
+var totals={steps:STATIONS.length,agents:0,products:0};
+STATIONS.forEach(function(s){totals.agents+=s.agents.length;totals.products+=s.products.length;});
+DOMAINS.forEach(function(d){if(d.items)totals.agents+=d.items.length;});
+function runCounters(){
+  $$("[data-count]").forEach(function(el){
+    var target=totals[el.getAttribute("data-count")],start=null,dur=reduce?1:1400;
+    function step(ts){if(!start)start=ts;var p=Math.min(1,(ts-start)/dur);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+}
+
+/* ---------- starfield ---------- */
+(function(){
+  var c=$("#stars"),ctx=c.getContext("2d"),pts=[],W,H,run=true,dpr=Math.min(2,window.devicePixelRatio||1);
+  function size(){W=c.clientWidth;H=c.clientHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  size();window.addEventListener("resize",size);
+  var n=Math.min(90,Math.round(W*H/16000));
+  for(var i=0;i<n;i++)pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.8+.6});
+  function draw(){
+    if(!run){requestAnimationFrame(draw);return;}
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<pts.length;i++){var p=pts[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fillStyle="rgba(190,205,255,.8)";ctx.fill();
+      for(var j=i+1;j<pts.length;j++){var q=pts[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;if(d<17000){ctx.strokeStyle="rgba(139,160,255,"+(0.22*(1-d/17000))+")";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}}
+    if(!reduce)requestAnimationFrame(draw);
+  }
+  if("IntersectionObserver" in window){new IntersectionObserver(function(e){run=e[0].isIntersecting;}).observe(c);}
+  draw();
+})();
+
+/* ---------- journey map ---------- */
+var road=$("#road"),done=$("#roadDone"),L=road.getTotalLength(),nodesG=$("#nodes"),walker=$("#walker");
+var NS="http://www.w3.org/2000/svg";
+var stops=STATIONS.map(function(s,i){var len=L*(0.025+0.95*i/(STATIONS.length-1));var p=road.getPointAtLength(len);return {len:len,x:p.x,y:p.y};});
+done.style.strokeDasharray=L+" "+L;done.style.strokeDashoffset=L;
+STATIONS.forEach(function(s,i){
+  var st=stops[i],g=document.createElementNS(NS,"g");
+  g.setAttribute("class","node");g.setAttribute("tabindex","0");g.setAttribute("role","button");g.setAttribute("aria-label","Halte "+(i+1)+": "+s.title);
+  g.setAttribute("transform","translate("+st.x.toFixed(1)+","+st.y.toFixed(1)+")");
+  var above=(i%2===1);
+  g.innerHTML='<circle class="halo" r="30"></circle><circle class="ring" r="30"></circle><text class="emoji" y="1">'+s.icon+'</text>'+
+    '<text class="num" y="'+(above?-62:56)+'">HALTE '+(i+1)+'</text><text class="lbl" y="'+(above?-44:74)+'">'+esc(s.short)+'</text>';
+  g.addEventListener("click",function(){go(i);});
+  g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go(i);}});
+  nodesG.appendChild(g);
+});
+var walkLen=stops[0].len,anim=null;
+function placeWalker(len){var p=road.getPointAtLength(len);walker.setAttribute("transform","translate("+p.x.toFixed(1)+","+(p.y-6).toFixed(1)+")");done.style.strokeDashoffset=(L-len);}
+placeWalker(walkLen);
+function moveWalker(to){
+  if(anim)cancelAnimationFrame(anim);
+  var from=walkLen,dur=reduce?1:Math.min(1600,500+Math.abs(to-from)*1.4),t0=null;
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/dur);var e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;walkLen=from+(to-from)*e;placeWalker(walkLen);if(p<1)anim=requestAnimationFrame(f);}
+  anim=requestAnimationFrame(f);
+}
+
+function famTag(f){return '<span class="fam f-'+f+'">'+FAM[f]+'</span>';}
+function renderDetail(){
+  var s=STATIONS[cur],lx=LENS[lens],other=LENS[lx.other];
+  var h='';
+  h+='<div class="card fade"><div class="st-head"><div class="st-icon">'+s.icon+'</div><div><div class="st-step">Halte '+(cur+1)+' van '+STATIONS.length+'</div><div class="st-title">'+esc(s.title)+'</div></div></div>';
+  h+='<div class="proc"><em>'+lx.name+'</em> '+esc(s[lens])+'</div><div class="alt">In '+other.name+': '+esc(s[lx.other])+'</div>';
+  h+='<div class="voice"><b>'+esc(s.who)+'</b>“'+esc(s.need)+'”</div><p class="staff">'+esc(s.staff)+'</p>';
+  h+='<div class="coltitle">✦ Kansen</div><ul class="kansen">'+s.kansen.map(function(k){return '<li>'+esc(k)+'</li>';}).join("")+'</ul>';
+  if(s.risk)h+='<div class="risk">⚖️ '+esc(s.risk)+'</div>';
+  h+='</div>';
+  h+='<div class="fade d1"><div class="coltitle">🧰 Wat ondersteunt deze stap?</div>'+s.products.map(function(p,i){return '<div class="prod fade d'+(i+1)+'"><span class="bar f-'+p.fam+'" style="background:'+(p.fam==="copilot"?"":(p.fam==="d365"?"var(--d365)":"var(--pp)"))+'"></span><div><b>'+esc(p.name)+famTag(p.fam)+'</b><p>'+esc(p.how)+'</p></div></div>';}).join("")+'</div>';
+  h+='<div class="col-agents fade d2"><div class="coltitle">🤖 Agent-ideeën · waar bouw je het?</div>'+s.agents.map(function(a,i){return '<div class="agent fade d'+(i+2)+'" tabindex="0" role="button" data-agent="'+i+'"><div class="badges"><span class="type '+a.type+'">'+typeLabel(a.type)+'</span>'+buildPill(a.build)+'</div><h4>'+esc(a.name)+'</h4><div class="for">Voor '+esc(a.for)+'</div><p>'+esc(a.desc)+'</p><div class="why">'+esc(a.why)+'</div><span class="more">Bekijk blauwdruk &amp; instructies →</span></div>';}).join("")+'</div>';
+  $("#detail").innerHTML=h;
+  $$(".agent",$("#detail")).forEach(function(el){
+    var i=+el.getAttribute("data-agent");
+    el.addEventListener("click",function(){openAgent(cur,i);});
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();openAgent(cur,i);}});
+  });
+}
+function go(i){
+  if(i<0||i>=STATIONS.length)return;
+  cur=i;
+  $$(".node",nodesG).forEach(function(n,k){n.classList.toggle("active",k===i);n.classList.toggle("done",k<i);});
+  moveWalker(stops[i].len);
+  $("#progBar").style.width=((i+1)/STATIONS.length*100)+"%";
+  $("#prevBtn").disabled=(i===0);
+  $("#nextBtn").textContent=(i===STATIONS.length-1)?"Naar de werkwijze ↓":"Volgende halte →";
+  renderDetail();
+}
+$("#prevBtn").addEventListener("click",function(){go(cur-1);});
+$("#nextBtn").addEventListener("click",function(){if(cur===STATIONS.length-1){$("#method").scrollIntoView({behavior:reduce?"auto":"smooth"});}else go(cur+1);});
+
+/* ---------- instructions generator ---------- */
+function instructions(si,ai,o){
+  var s=STATIONS[si],a=s.agents[ai],lk=o.lens||lens,lx=LENS[lk],b=o.build||a.build;
+  var u=o.tone==="u",inst=(o.inst||"").trim()||"onze instelling",out=[];
+  function push(x){out.push(x);}
+  function list(arr){arr.forEach(function(k){push("- "+k);});}
+  function guards(){list(a.guard);push("- Weet je iets niet zeker? Zeg dat eerlijk en verwijs door naar een medewerker.");push("- Vraag of verwerk geen bijzondere persoonsgegevens, zoals gezondheid of het BSN.");if(s.risk)push("- Neem nooit zelf een besluit over toelating of beoordeling; dat doet altijd een mens.");}
+  function toneBlock(){push("");push("# Toon");push("- Spreek de gebruiker aan met “"+(u?"u":"je")+"”. Wees vriendelijk, helder en to the point, op taalniveau B1.");push(o.lang==="nlen"?"- Antwoord in het Nederlands, of in het Engels als de gebruiker Engels schrijft.":"- Antwoord altijd in het Nederlands.");}
+  if(b==="cowork"){
+    push("# Opdracht");push(a.desc);
+    push("Je doet dit voor "+a.for+" van "+inst+", binnen het proces “"+s[lk]+"” ("+lx.name+").");
+    push("");push("# Wanneer");push("- "+a.trigger);
+    push("");push("# Bronnen");list(a.knowledge);
+    push("");push("# Stappen");
+    var n=1;push((n++)+". Verzamel de relevante informatie uit de bronnen hierboven en controleer of die volledig en actueel is.");
+    a.actions.forEach(function(k){push((n++)+". "+k+".");});
+    push((n++)+". Sluit af met een korte samenvatting van wat je hebt gedaan, met bronnen, en wat nog openstaat.");
+    push("");push("# Grenzen");guards();
+    push("- Vraag mijn akkoord voordat je iets verstuurt, boekt of wijzigt.");
+    toneBlock();
+    push("");push("# Voorbeeldopdrachten");list(a.starters);
+    push("");push("# Tip");push("- Bewaar deze opdracht als geplande taak of als eigen skill, zodat Cowork hem steeds op dezelfde manier uitvoert.");
+  }else{
+    push("# Rol");
+    push("Je bent de "+a.name+" van "+inst+". Je ondersteunt "+a.for+" binnen het proces “"+s[lk]+"” ("+lx.name+").");
+    push("");push("# Doel");push(a.desc);
+    push("");push("# Werkwijze");
+    if(b==="studio"&&a.type==="auto"){
+      push("1. Je start automatisch bij deze trigger: "+a.trigger+".");
+      push("2. Verzamel de benodigde informatie uit de kennisbronnen hieronder en controleer of die volledig en actueel is.");
+      push("3. Voer de passende acties uit: "+a.actions.join("; ")+".");
+      push("4. Leg elke stap en elk resultaat vast, zodat een medewerker kan nagaan wat je hebt gedaan en waarom.");
+      push("5. Twijfel je, ontbreekt informatie of raakt het een besluit over een persoon? Stop en leg het voor aan een medewerker.");
+    }else{
+      push("1. Begroet de gebruiker kort en vraag naar diens doel als dat nog niet duidelijk is.");
+      push("2. Gebruik uitsluitend de kennisbronnen hieronder en noem bij elk antwoord de bron.");
+      push("3. Stel maximaal één verduidelijkende vraag per beurt.");
+      push(b==="chat"?"4. Lever waar passend op: "+a.actions.join("; ")+".":"4. Bied waar passend een vervolgactie aan: "+a.actions.join("; ")+".");
+      push("5. Sluit af met een korte samenvatting van wat is afgesproken en de volgende stap.");
+    }
+    push("");push(b==="chat"?"# Kennis (voeg toe in Agent Builder)":"# Kennisbronnen");list(a.knowledge);
+    push("");push(b==="chat"?"# Wat je oplevert":"# Acties en tools");list(a.actions);
+    push("");push("# Grenzen");guards();
+    if(b==="chat")push("- Je voert geen acties uit in andere systemen. Verwijs daarvoor naar de juiste medewerker of het juiste loket.");
+    toneBlock();
+    push("");push(b==="chat"?"# Voorgestelde prompts":"# Testprompts");list(a.starters);
+  }
+  return out.join("\n");
+}
+function highlight(txt){return esc(txt).replace(/^(# .*)$/gm,'<span class="h">$1</span>');}
+
+/* ---------- modal ---------- */
+var typer=null,modalText="";
+function openAgent(si,ai){
+  var s=STATIONS[si],a=s.agents[ai];
+  modalText=instructions(si,ai,{tone:"je",lang:"nl",inst:$("#sInst").value,lens:lens});
+  var li=function(arr){return '<ul>'+arr.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';};
+  $("#mBody").innerHTML='<div class="st-step">Agent-blauwdruk · Halte '+(si+1)+' · '+esc(s.title)+'</div><h2 id="mTitle" style="margin:6px 0 18px">'+esc(a.name)+'</h2>'+
+   '<div class="bp"><dl><div><dt>Waar bouw je het?</dt><dd>'+buildPill(a.build)+'<div style="margin-top:6px">'+esc(a.why)+'</div></dd></div><div><dt>Type</dt><dd>'+(a.type==="auto"?"⚡ Autonoom (start zelf op een trigger of planning)":"🗣️ Conversationeel")+'</dd></div>'+
+   '<div><dt>Voor wie</dt><dd>'+esc(a.for)+'</dd></div><div><dt>Proces ('+LENS[lens].name+')</dt><dd>'+esc(s[lens])+'</dd></div>'+
+   '<div><dt>Trigger / kanaal</dt><dd>'+esc(a.trigger)+'</dd></div><div><dt>Kennisbronnen</dt><dd>'+li(a.knowledge)+'</dd></div>'+
+   '<div><dt>Acties</dt><dd>'+li(a.actions)+'</dd></div><div><dt>Grenzen &amp; mens in de lus</dt><dd>'+li(a.guard)+'</dd></div></dl>'+
+   '<div><div class="codebar"><span class="t">'+esc(BUILD[a.build].code)+'</span><span><button type="button" class="small-btn" id="mStudio">Open in Prompt-studio</button> <button type="button" class="small-btn" id="mCopy">Kopieer</button></span></div><div class="code" id="mCode"></div></div></div>';
+  $("#modal").classList.add("open");document.body.style.overflow="hidden";
+  var code=$("#mCode"),i=0;
+  if(typer)clearInterval(typer);
+  if(reduce){code.innerHTML=highlight(modalText);}else{
+    typer=setInterval(function(){i+=7;if(i>=modalText.length){clearInterval(typer);typer=null;code.innerHTML=highlight(modalText);return;}code.innerHTML=highlight(modalText.slice(0,i))+'<span class="caret"></span>';code.scrollTop=code.scrollHeight;},14);
+    code.addEventListener("click",function(){if(typer){clearInterval(typer);typer=null;code.innerHTML=highlight(modalText);}});
+  }
+  $("#mCopy").addEventListener("click",function(){copyText(modalText);});
+  $("#mStudio").addEventListener("click",function(){closeModal();$("#sStation").value=String(si);fillAgents();$("#sAgent").value=String(ai);resetBuild();renderStudio();$("#studio").scrollIntoView({behavior:reduce?"auto":"smooth"});});
+  setTimeout(function(){$("#mClose").focus();},50);
+}
+function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow="";if(typer){clearInterval(typer);typer=null;}}
+$("#mClose").addEventListener("click",closeModal);$("#mBack").addEventListener("click",closeModal);
+
+/* ---------- method ---------- */
+var mcur=0,play=null,stepsEl=$("#steps");
+METHOD.forEach(function(m,i){var b=document.createElement("button");b.type="button";b.className="step";b.innerHTML='<div class="dot">'+m.icon+'</div><small>STAP '+(i+1)+'</small><b>'+esc(m.t)+'</b>';b.addEventListener("click",function(){stopPlay();setStep(i);});stepsEl.appendChild(b);});
+function setStep(i){
+  mcur=i;$$(".step",stepsEl).forEach(function(b,k){b.classList.toggle("on",k===i);b.classList.toggle("past",k<i);});
+  $("#stepLine").style.width=(i/(METHOD.length-1)*100)+"%";
+  var m=METHOD[i];
+  $("#stepCard").innerHTML='<div class="stepcard"><div class="fade"><div class="st-step">Stap '+(i+1)+' van '+METHOD.length+'</div><h3>'+m.icon+' '+esc(m.t)+'</h3><p>'+esc(m.d)+'</p></div><div class="tip fade d1"><b>💬 Prompt-tip</b>'+esc(m.tip)+'</div><div class="out fade d2"><b>📦 Resultaat</b>'+esc(m.out)+'</div></div>';
+}
+function stopPlay(){if(play){clearInterval(play);play=null;$("#playBtn").textContent="▶ Speel de route af";}}
+$("#playBtn").addEventListener("click",function(){
+  if(play){stopPlay();return;}
+  $("#playBtn").textContent="❚❚ Pauzeer";setStep(0);
+  play=setInterval(function(){if(mcur>=METHOD.length-1){stopPlay();return;}setStep(mcur+1);},3600);
+});
+setStep(0);
+
+/* ---------- studio ---------- */
+var tone="je",lang="nl",sbuild=null;
+STATIONS.forEach(function(s,i){var o=document.createElement("option");o.value=String(i);o.textContent=(i+1)+". "+s.title;$("#sStation").appendChild(o);});
+function curAgent(){return STATIONS[+$("#sStation").value].agents[+$("#sAgent").value];}
+function fillAgents(){var s=STATIONS[+$("#sStation").value];var sel=$("#sAgent");sel.innerHTML="";s.agents.forEach(function(a,i){var o=document.createElement("option");o.value=String(i);o.textContent=a.name+" · "+BUILD[a.build].label;sel.appendChild(o);});}
+function setBuildSeg(b){sbuild=b;$$("#sBuild button").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-v")===b);});}
+function resetBuild(){setBuildSeg(curAgent().build);}
+function studioOpts(){return {tone:tone,lang:lang,inst:$("#sInst").value,lens:lens,build:sbuild};}
+function renderStudio(){
+  var si=+$("#sStation").value,ai=+$("#sAgent").value,a=STATIONS[si].agents[ai],b=sbuild||a.build;
+  $("#sOut").innerHTML=highlight(instructions(si,ai,studioOpts()));
+  $("#sMeta").innerHTML=buildPill(b)+' &nbsp;'+esc(BUILD[b].code)+' · '+LENS[lens].name+' · '+esc(STATIONS[si][lens]);
+  $("#sNote").innerHTML=(b===a.build?'<span class="ok">✓ Aanbevolen platform.</span> ':'<span class="warn">Let op: aanbevolen is '+esc(BUILD[a.build].label)+'.</span> ')+esc(a.why);
+  $("#sStarters").innerHTML=a.starters.map(function(x){return '<span>💬 '+esc(x)+'</span>';}).join("");
+}
+$("#sStation").addEventListener("change",function(){fillAgents();resetBuild();renderStudio();});
+$("#sAgent").addEventListener("change",function(){resetBuild();renderStudio();});
+$("#sInst").addEventListener("input",renderStudio);
+function seg(id,cb){$$("#"+id+" button").forEach(function(b){b.addEventListener("click",function(){$$("#"+id+" button").forEach(function(x){x.classList.toggle("on",x===b);});cb(b.getAttribute("data-v"));renderStudio();});});}
+seg("sTone",function(v){tone=v;});seg("sLang",function(v){lang=v;});seg("sBuild",function(v){sbuild=v;});
+$("#sCopy").addEventListener("click",function(){var si=+$("#sStation").value,ai=+$("#sAgent").value;copyText(instructions(si,ai,studioOpts()));});
+fillAgents();resetBuild();renderStudio();
+
+/* ---------- landscape ---------- */
+function allAgents(){var r=[];STATIONS.forEach(function(s,si){s.agents.forEach(function(a,ai){r.push({n:a.name,b:a.build,si:si,ai:ai});});});DOMAINS.forEach(function(d){(d.items||[]).forEach(function(it){r.push({n:it.n,b:it.b});});});return r;}
+function renderDomains(){
+  var h="";
+  DOMAINS.forEach(function(d){
+    h+='<div class="domain'+(d.journey?' wide':'')+'"><h3><span>'+d.icon+'</span>'+esc(d.t)+'</h3><div class="sub">'+esc(d.sub)+'</div>';
+    if(d.journey){
+      h+='<div class="chipwrap">';
+      STATIONS.forEach(function(s,si){s.agents.forEach(function(a,ai){
+        h+='<div class="chip link" data-b="'+a.build+'" data-f="'+a.f.join(" ")+'" data-si="'+si+'" data-ai="'+ai+'" tabindex="0" role="button" title="'+esc(a.why)+'"><div class="top"><b>'+s.icon+' '+esc(a.name)+'</b>'+buildPill(a.build)+'</div><div class="tags">'+a.f.map(famTag).join("")+'</div></div>';
+      });});
+      h+='</div>';
+    }else{
+      d.items.forEach(function(it){h+='<div class="chip" data-b="'+it.b+'" data-f="'+it.f.join(" ")+'"><div class="top"><b>'+esc(it.n)+'</b>'+buildPill(it.b)+'</div><p>'+esc(it.d)+(it.p?' <i style="color:var(--dim)">('+esc(it.p)+')</i>':'')+'</p><div class="why">'+esc(it.why)+'</div><div class="tags">'+it.f.map(famTag).join("")+'</div></div>';});
+    }
+    h+='</div>';
+  });
+  $("#domains").innerHTML=h;
+  $$(".chip.link").forEach(function(c){
+    function open(){var si=+c.getAttribute("data-si"),ai=+c.getAttribute("data-ai");go(si);openAgent(si,ai);}
+    c.addEventListener("click",open);c.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  });
+}
+renderDomains();
+var flt={b:"all",f:"all"};
+function applyFilter(){$$(".chip").forEach(function(c){var okB=flt.b==="all"||c.getAttribute("data-b")===flt.b;var okF=flt.f==="all"||(c.getAttribute("data-f")||"").split(" ").indexOf(flt.f)>=0;c.classList.toggle("dim",!(okB&&okF));});}
+function filterGroup(id,key){$$("#"+id+" button").forEach(function(btn){btn.addEventListener("click",function(){flt[key]=btn.getAttribute("data-"+key);$$("#"+id+" button").forEach(function(x){x.classList.toggle("on",x===btn);});applyFilter();});});}
+filterGroup("filtersB","b");filterGroup("filtersF","f");
+(function(){
+  var all=allAgents(),cnt={chat:0,cowork:0,studio:0};all.forEach(function(x){cnt[x.b]++;});
+  $("#mixLegend").innerHTML=["chat","cowork","studio"].map(function(b){return '<span><i style="background:'+BUILD[b].color+'"></i>'+BUILD[b].icon+' '+esc(BUILD[b].long)+' · <b>'+cnt[b]+'</b></span>';}).join("")+'<span>Totaal · <b>'+all.length+'</b> agent-ideeën</span>';
+  function fill(){$$("#mix .mixbar i").forEach(function(i){var b=i.getAttribute("data-mb");i.style.width=(cnt[b]/all.length*100)+"%";});}
+  if("IntersectionObserver" in window){var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){fill();o.disconnect();}},{threshold:.3});o.observe($("#mix"));}else{fill();}
+})();
+
+/* ---------- bouwplatforms ---------- */
+var PLAT=[
+ {b:"chat",sub:"met Agent Builder",tag:"Ik vraag. Een kennisagent voor jezelf, je team of je opleiding, in gewone taal gebouwd zonder code.",pick:["Vragen beantwoorden uit vaste bronnen: SharePoint, bestanden, websites","Voor jou, je team of een vaste groep met wie je de agent deelt","Snel prototypen zonder code"],note:"Geen acties in externe systemen. Nodig? Kopieer de agent naar Copilot Studio.",m:[5,1,1,3]},
+ {b:"cowork",sub:"Copilot voert het werk voor je uit",tag:"Ik delegeer. Beschrijf de uitkomst; Cowork maakt een plan, voert het uit in Microsoft 365 en vraagt je akkoord bij belangrijke stappen.",pick:["Meerstappenwerk over mail, agenda, Teams, Word, Excel en PowerPoint","Terugkerend werk op een vast moment of bij een gebeurtenis, zoals een binnenkomende mail","Jij beoordeelt het resultaat voordat het de deur uitgaat"],note:"Werkt namens jou, met jouw rechten. Wil je iets aanbieden aan studenten of externen? Bouw dan een agent.",m:[5,3,4,2]},
+ {b:"studio",sub:"agents voor processen en doelgroepen",tag:"Wij automatiseren. Agents met kennis, connectors, flows en autonome triggers, voor interne én externe kanalen.",pick:["Acties in systemen zoals het studentinformatiesysteem, Dynamics 365 of Dataverse","Doelgroepen als studenten, aspirant-studenten of partners, via website of Teams","Instellingsbrede processen met beheer, analytics en levenscyclusbeheer"],note:"Vraagt om makers, governance en een passend licentiemodel.",m:[3,5,5,5]}
+];
+var MLAB=["Snel zelf bouwen","Acties in systemen","Zelfstandig draaien","Bereik en beheer"];
+(function(){
+  var all=allAgents();
+  $("#pcards").innerHTML=PLAT.map(function(p){
+    var x=BUILD[p.b],ex=all.filter(function(a){return a.b===p.b;}).map(function(a){return a.n;});
+    var meters=MLAB.map(function(l,k){var v=p.m[k],dots="";for(var j=0;j<5;j++){dots+='<i class="'+(j<v?"f":"")+'" style="transition-delay:'+(k*140+j*70)+'ms"></i>';}return '<div class="meter"><span>'+esc(l)+'</span><span class="m">'+dots+'</span></div>';}).join("");
+    return '<div class="pcard p-'+p.b+'" data-p="'+p.b+'"><div class="pic">'+x.icon+'</div><h3>'+esc(x.label)+'</h3><div class="tag"><b>'+esc(p.sub)+'</b>'+esc(p.tag)+'</div>'+
+      '<div class="coltitle">Kies dit als</div><ul>'+p.pick.map(function(t){return '<li>'+esc(t)+'</li>';}).join("")+'</ul>'+
+      '<div class="meters">'+meters+'</div><div class="pnote">⚠️ '+esc(p.note)+'</div>'+
+      '<div class="ex"><b>Voorbeelden op deze pagina ('+ex.length+'):</b> '+esc(ex.slice(0,6).join(", "))+(ex.length>6?' en '+(ex.length-6)+' meer':'')+'</div></div>';
+  }).join("");
+})();
+var WQ=[
+ {k:"who",q:"Voor wie is het?",o:[["self","Voor mezelf"],["team","Mijn team of opleiding"],["inst","Studenten of de hele instelling"],["ext","Externe doelgroepen"]]},
+ {k:"what",q:"Wat moet het doen?",o:[["docs","Vragen beantwoorden uit vaste bronnen"],["m365","Werk uitvoeren in Microsoft 365"],["sys","Acties in bedrijfssystemen"]]},
+ {k:"when",q:"Wanneer moet het werken?",o:[["ask","Als iemand erom vraagt"],["sched","Op een vast moment of bij een gebeurtenis"],["always","Altijd beschikbaar, met beheer en monitoring"]]}
+];
+var WS={who:{self:{chat:1,cowork:2},team:{chat:2,cowork:1},inst:{chat:1,studio:3,cowork:-1},ext:{studio:6,cowork:-3,chat:-1}},
+        what:{docs:{chat:3,studio:1},m365:{cowork:3},sys:{studio:4}},
+        when:{ask:{chat:2,cowork:1},sched:{cowork:3,studio:2,chat:-2},always:{studio:4,cowork:-1}}};
+var WHY={
+ chat:{r:"Je wilt vooral vragen laten beantwoorden op basis van vaste bronnen, voor jezelf of een bekende groep. Met Agent Builder in Copilot Chat beschrijf je de agent in gewone taal en heb je snel een prototype.",g:"Heb je later acties, connectors of workflows nodig? Kopieer de agent naar Copilot Studio."},
+ cowork:{r:"Het gaat om meerstappenwerk in Microsoft 365 dat je delegeert: op verzoek, gepland of bij een gebeurtenis. Cowork maakt een plan, voert het uit en vraagt je akkoord bij belangrijke stappen.",g:"Doe je dit steeds op dezelfde manier? Leg het vast als eigen skill of geplande taak. Wordt het een proces voor een heel team of voor studenten? Bouw het dan als agent in Copilot Studio."},
+ studio:{r:"Er zijn acties in bedrijfssystemen, een brede of externe doelgroep, of eisen aan beheer en monitoring. Daarvoor bouw je in Copilot Studio, met connectors, flows en autonome triggers.",g:"Begin met één kennisbron en één actie, test met echte vragen en breid daarna stap voor stap uit."}
+};
+var wiz={who:"team",what:"docs",when:"ask"};
+function wizBest(){var sc={chat:0,cowork:0,studio:0};["who","what","when"].forEach(function(k){var w=WS[k][wiz[k]];for(var b in w){sc[b]+=w[b];}});var best="studio";["cowork","chat"].forEach(function(b){if(sc[b]>sc[best])best=b;});return best;}
+function renderWiz(){
+  $("#wizQ").innerHTML=WQ.map(function(q){return '<div class="q"><b>'+esc(q.q)+'</b><div class="opts">'+q.o.map(function(o){return '<button type="button" data-k="'+q.k+'" data-v="'+o[0]+'" class="'+(wiz[q.k]===o[0]?"on":"")+'">'+esc(o[1])+'</button>';}).join("")+'</div></div>';}).join("");
+  $$("#wizQ button").forEach(function(btn){btn.addEventListener("click",function(){wiz[btn.getAttribute("data-k")]=btn.getAttribute("data-v");renderWiz();});});
+  var b=wizBest(),x=BUILD[b],ex=[];
+  STATIONS.forEach(function(s,si){s.agents.forEach(function(a,ai){if(a.build===b)ex.push([si,ai,a.name]);});});
+  var A=$("#wizA");
+  A.innerHTML='<div class="coltitle">Advies</div>'+buildPill(b)+'<div class="big">'+esc(x.long)+'</div><p>'+esc(WHY[b].r)+'</p><p><b>Groeipad:</b> '+esc(WHY[b].g)+'</p><div class="coltitle" style="margin-top:16px">Voorbeelden uit de journey</div><div class="exl">'+ex.slice(0,4).map(function(e){return '<button type="button" data-si="'+e[0]+'" data-ai="'+e[1]+'">'+esc(e[2])+' →</button>';}).join("")+'</div>';
+  $$("#wizA .exl button").forEach(function(btn){btn.addEventListener("click",function(){openAgent(+btn.getAttribute("data-si"),+btn.getAttribute("data-ai"));});});
+  $$(".pcard").forEach(function(c){c.classList.toggle("hit",c.getAttribute("data-p")===b);});
+  A.classList.remove("fade");void A.offsetWidth;A.classList.add("fade");
+}
+renderWiz();
+
+/* ---------- lens ---------- */
+function setLens(l){lens=l;$$(".lens button").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-lens")===l);});$("#lensIntro").textContent=LENS[l].intro;renderDetail();renderStudio();}
+$$(".lens button").forEach(function(b){b.addEventListener("click",function(){setLens(b.getAttribute("data-lens"));});});
+
+/* ---------- fullscreen ---------- */
+function toggleFs(){try{if(!document.fullscreenElement){document.documentElement.requestFullscreen();}else{document.exitFullscreen();}}catch(e){}}
+$("#fsBtn").addEventListener("click",toggleFs);
+
+/* ---------- reveal, dots, keyboard ---------- */
+var journeyVisible=false;
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+  $$(".reveal").forEach(function(el){io.observe(el);});
+  var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var id=e.target.id;
+    $$(".dots a").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-sec")===id);});
+    $$(".nav a").forEach(function(a){a.classList.toggle("active",a.getAttribute("href")==="#"+id);});}
+    if(e.target.id==="journey")journeyVisible=e.isIntersecting;});},{threshold:.35});
+  $$("section[id]").forEach(function(s){so.observe(s);});
+}else{$$(".reveal").forEach(function(el){el.classList.add("in");});journeyVisible=true;}
+document.addEventListener("keydown",function(e){
+  var tag=(e.target.tagName||"").toLowerCase();if(tag==="input"||tag==="select"||tag==="textarea")return;
+  if(e.key==="Escape"){closeModal();return;}
+  if($("#modal").classList.contains("open"))return;
+  if(e.key==="f"||e.key==="F"){toggleFs();return;}
+  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+    if(!journeyVisible){$("#journey").scrollIntoView({behavior:reduce?"auto":"smooth"});journeyVisible=true;e.preventDefault();return;}
+    e.preventDefault();go(cur+(e.key==="ArrowRight"?1:-1));
+  }
+});
+
+runCounters();
+go(0);
+})();
+</script>
+</body>
+</html>
